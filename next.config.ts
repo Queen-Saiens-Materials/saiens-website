@@ -76,7 +76,7 @@ const nextConfig: NextConfig = {
         // 所以用 negative lookahead 排除 /qsm-monthly-settlement（含其 basePath 下的 _next 資產）與業務週報路徑（/am-weekly、/am、/api/report），
         // 讓 app/qsm-monthly-settlement/ 的 route handler（月結工作台代理）接手。
         {
-          source: "/:path((?!qsm-monthly-settlement(?:/|$)|am-weekly(?:/|$)|am(?:/|$)|api/report(?:/|$)|2026-q4-commissions(?:/|$)|2026-q4-commission-admin(?:/|$)|sales-updates(?:/|$)|cs-genius(?:/|$)).*)",
+          source: "/:path((?!qsm-monthly-settlement(?:/|$)|am-weekly(?:/|$)|am(?:/|$)|api/report(?:/|$)|2026-q4-commissions(?:/|$)|2026-q4-commission-admin(?:/|$)|sales-updates(?:/|$)|cs-genius(?:/|$)|accounting-mvp(?:/|$)).*)",
           has: [{ type: "host" as const, value: SHIFT_BOARD_HOST }],
           destination: `${SHIFT_BOARD_ORIGIN}/:path`,
         },

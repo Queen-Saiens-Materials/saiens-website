@@ -4,6 +4,7 @@
 // 研究正本：saiens-next 與 prefab 四頁在 qsm-ai-lab/vault/60-projects/saiens-prefab/；
 // NOSIGNER 兩頁在 saiens-jp/projects/nosigner/concept/（原 project-nosigner，2026-11-30 併入）。
 export const PROJECT_PAGES = [
+  "accounting-mvp",
   "saiens-next",
   "nosigner-saiens-kitchen",
   "future-kitchen",
