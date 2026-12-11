@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>成本與費用 MVP｜山恩 Saiens</title>
+  <meta name="description" content="給會計 Leo 的操作測試入口：費用經 LINE 電子簽核，核准後自動記到對的科目與部門；案件成本一頁看毛利。">
+  <meta property="og:title" content="成本與費用 MVP｜山恩 Saiens">
+  <meta property="og:description" content="給會計 Leo 的操作測試入口：費用經 LINE 電子簽核，核准後自動記到對的科目與部門；案件成本一頁看毛利。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://system.saiens.group/accounting-mvp">
+  <link rel="icon" type="image/svg+xml" href="/accounting-mvp/favicon.svg">
+  <link rel="apple-touch-icon" href="/accounting-mvp/apple-touch-icon.png">
+  <style>
+    :root {
+      --paper: #ffffff; --wash: #f5f5f5; --ink: #202020;
+      --body: #404040; --muted: #626262; --line: #c9c9c9;
+      --accent: #005bbb; --accent-hover: #00448c;
+      --font-body: "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      --font-display: "Songti TC", "Noto Serif TC", "PMingLiU", serif;
+      --text-small: .875rem; --text-body: 1.0625rem;
+      --text-lede: clamp(1.125rem, 2vw, 1.375rem);
+      --text-step: clamp(1.375rem, 2.2vw, 1.75rem);
+      --text-section: clamp(1.875rem, 4vw, 2.75rem);
+      --text-title: clamp(2.5rem, 6.4vw, 4.5rem);
+      --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem;
+      --s5: 1.5rem; --s6: 2rem; --s7: 3rem; --s8: 5rem; --s9: 7.5rem;
+      --page-width: 75rem; --reading-width: 43rem;
+      --gutter: clamp(1.25rem, 4vw, 3rem); --target: 2.75rem;
+      --section-space: clamp(3.5rem, 8vw, 7.5rem);
+      --nav-offset: 6rem; --z-nav: 10;
+      --ui-time: 180ms; --entry-time: 700ms; --ease-ui: ease-out;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--nav-offset); }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 400 var(--text-body)/1.6 var(--font-body); -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ol, ul { margin: 0; }
+    h1, h2, h3 { font-weight: 600; letter-spacing: -.02em; text-wrap: balance; }
+    h1, h2 { font-family: var(--font-display); }
+    h1 { font-size: var(--text-title); line-height: 1.15; }
+    h2 { font-size: var(--text-section); line-height: 1.25; }
+    h3 { font-size: var(--text-step); line-height: 1.4; }
+    p, li { overflow-wrap: anywhere; text-wrap: pretty; }
+    strong, b { font-weight: 600; }
+    a { color: var(--accent); text-underline-offset: var(--s1); transition: color var(--ui-time) var(--ease-ui), background-color var(--ui-time) var(--ease-ui); }
+    a:hover { color: var(--accent-hover); }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: var(--s1); }
+    a:active { text-decoration-thickness: 2px; }
+    .wrap { width: 100%; max-width: var(--page-width); margin-inline: auto; padding-inline: var(--gutter); }
+    .skip { position: absolute; inset: var(--s2) auto auto var(--s4); padding: var(--s3); background: var(--paper); z-index: var(--z-nav); transform: translateY(-200%); }
+    .skip:focus { transform: none; }
+    .masthead { background: var(--paper); position: sticky; top: 0; z-index: var(--z-nav); }
+    .masthead .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s5); padding-block: var(--s3); }
+    .brand { font-size: 1.25rem; font-weight: 600; letter-spacing: -.03em; }
+    nav { display: flex; flex-wrap: wrap; gap: var(--s4); }
+    nav a { display: inline-flex; align-items: center; min-width: var(--target); min-height: var(--target); font-size: var(--text-small); }
+    nav a[aria-current="location"] { text-decoration-thickness: 2px; font-weight: 600; }
+    .hero { padding-block: var(--s8) var(--section-space); }
+    .eyebrow { color: var(--muted); font-size: var(--text-small); margin-bottom: var(--s5); }
+    .lede { color: var(--body); font-size: var(--text-lede); max-width: var(--reading-width); margin-top: var(--s5); }
+    .status { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); margin-block: var(--s6); font-size: var(--text-small); color: var(--muted); }
+    .status span:first-child { color: var(--ink); font-weight: 600; background: var(--wash); padding-inline: var(--s2); }
+    .primary { display: inline-flex; min-height: var(--target); align-items: center; gap: var(--s5); padding: var(--s3) var(--s5); background: var(--accent); color: var(--paper); text-decoration: none; font-weight: 500; }
+    .primary:hover { background: var(--accent-hover); color: var(--paper); }
+    .notice { max-width: var(--reading-width); color: var(--muted); font-size: var(--text-small); margin-top: var(--s5); }
+    .section { padding-block: var(--section-space); }
+    .wash { background: var(--wash); }
+    .section-head { margin-bottom: var(--s7); }
+    .section-head p { color: var(--muted); margin-top: var(--s3); }
+    .flow { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s5); }
+    .flow li { min-width: 0; position: relative; padding-top: var(--s5); border-top: 1px solid var(--line); }
+    .flow li:not(:last-child)::after { content: "→"; position: absolute; top: calc(-1 * var(--s4)); right: 0; background: var(--wash); padding-left: var(--s2); color: var(--muted); }
+    .flow .number { display: block; color: var(--muted); font-size: var(--text-small); margin-bottom: var(--s3); font-variant-numeric: tabular-nums; }
+    .flow h3 { font-size: 1.125rem; margin-bottom: var(--s2); }
+    .flow p { font-size: 1rem; color: var(--body); }
+    .open { display: inline-flex; align-items: center; min-height: var(--target); margin-top: var(--s3); gap: var(--s2); font-size: var(--text-small); }
+    .tests { list-style: none; padding: 0; }
+    .test { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--s7); padding-block: var(--s7); scroll-margin-top: var(--s4); }
+    .test:first-child { padding-top: 0; }
+    .test + .test { border-top: 1px solid var(--line); }
+    .step-label { color: var(--muted); font-size: var(--text-small); margin-bottom: var(--s2); }
+    .test ul, .inventory ul { padding-left: var(--s5); color: var(--body); }
+    .test li + li, .inventory li + li { margin-top: var(--s3); }
+    .test a:not(.open) { display: inline-flex; align-items: center; min-height: var(--target); }
+    .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .path { font-size: var(--text-small); color: var(--muted); margin-bottom: var(--s4); }
+    .inventory { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s7); }
+    .inventory h3 { margin-bottom: var(--s5); }
+    .inventory p { color: var(--muted); font-size: var(--text-small); margin-top: var(--s2); }
+    .feedback { max-width: var(--reading-width); }
+    .feedback ol { padding-left: var(--s5); margin-top: var(--s7); }
+    .feedback li { padding-left: var(--s2); }
+    .feedback li + li { margin-top: var(--s5); }
+    .feedback .reply { margin-top: var(--s7); font-size: var(--text-lede); }
+    footer { padding-block: var(--s6); background: var(--wash); font-size: var(--text-small); color: var(--muted); }
+    @keyframes enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    .hero h1, .hero .lede { animation: enter var(--entry-time) var(--ease-ui) both; }
+    @media (max-width: 800px) {
+      :root { --nav-offset: 8rem; }
+      .masthead .wrap { gap: var(--s2); flex-wrap: wrap; }
+      nav { gap: var(--s5); }
+      .hero { padding-top: var(--s7); }
+      .flow { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      .flow li { border-top: 0; border-left: 1px solid var(--line); padding: 0 0 var(--s6) var(--s5); }
+      .flow li:last-child { padding-bottom: 0; }
+      .flow li:not(:last-child)::after { content: "↓"; inset: auto auto var(--s2) calc(-1 * var(--s2)); padding: 0; }
+      .flow .number { margin-bottom: var(--s2); }
+      .test { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+      .inventory { grid-template-columns: minmax(0, 1fr); gap: var(--s7); }
+      .status { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero h1, .hero .lede { animation: none; }
+      a { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳至內容</a>
+  <header class="masthead">
+    <div class="wrap">
+      <span class="brand">Saiens 山恩</span>
+      <nav aria-label="頁面導覽">
+        <a href="#flow">流程</a>
+        <a href="#test">測試步驟</a>
+        <a href="#scope">這次做了什麼</a>
+        <a href="#feedback">回饋</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="hero wrap">
+      <p class="eyebrow">給會計 Leo 的操作測試入口</p>
+      <h1>成本與費用 MVP</h1>
+      <p class="lede">費用經 LINE 電子簽核，核准後自動記到對的科目與部門；案件成本一頁看毛利。</p>
+      <div class="status" aria-label="測試狀態">
+        <span>測試機（staging）</span>
+        <span>2026-12-11 起可測</span>
+        <span>目標 2027-01-01 財會全面轉 Odoo</span>
+      </div>
+      <a class="primary" href="https://staging.system.saiens.tw/web#action=saiens_accounting.action_acct_expense_quick" target="_blank" rel="noopener noreferrer">開啟測試機 <span aria-hidden="true">→</span></a>
+      <p class="notice">這是測試機，資料可隨意建立與刪除，不會影響正式帳務；LINE 訊息開頭會有【測試機 STAGING】。</p>
+    </div>
+
+    <section class="section wash" id="flow" aria-labelledby="flow-title">
+      <div class="wrap">
+        <div class="section-head"><h2 id="flow-title">一次看懂流程</h2></div>
+        <ol class="flow">
+          <li><span class="number">01</span><h3>建立費用</h3><p>選申請人、費用類別、金額，附收據</p><a class="open" href="#test-step-3" aria-label="開啟建立費用的測試步驟">開啟 <span aria-hidden="true">↓</span></a></li>
+          <li><span class="number">02</span><h3>系統推 LINE</h3><p>核准人收到簽核連結</p><a class="open" href="#test-step-4" aria-label="開啟 LINE 推播與簽核說明">開啟 <span aria-hidden="true">↓</span></a></li>
+          <li><span class="number">03</span><h3>手機簽核</h3><p>看明細與收據，手寫簽名後核准或退回</p><a class="open" href="#test-step-4" aria-label="開啟手機簽核的測試步驟">開啟 <span aria-hidden="true">↓</span></a></li>
+          <li><span class="number">04</span><h3>自動入帳</h3><p>全部核准後產生分錄，科目依類別、分析帳戶依部門</p><a class="open" href="#test-step-5" aria-label="開啟自動入帳的核對步驟">開啟 <span aria-hidden="true">↓</span></a></li>
+          <li><span class="number">05</span><h3>會計確認</h3><p>在費用報表與分錄核對</p><a class="open" href="#test-step-5" aria-label="開啟會計確認的測試步驟">開啟 <span aria-hidden="true">↓</span></a></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="test" aria-labelledby="test-title">
+      <div class="wrap">
+        <div class="section-head"><h2 id="test-title">測試步驟</h2><p>Leo 照做，約 10 分鐘</p></div>
+        <ol class="tests">
+          <li class="test" id="test-step-1">
+            <div><p class="step-label">步驟 1</p><h3>登入測試機</h3><a class="open" href="https://staging.system.saiens.tw/web#action=saiens_accounting.action_acct_expense_quick" target="_blank" rel="noopener noreferrer">開啟測試機 <span aria-hidden="true">↗</span></a></div>
+            <div><p>網址 <a href="https://staging.system.saiens.tw/web#action=saiens_accounting.action_acct_expense_quick" target="_blank" rel="noopener noreferrer">https://staging.system.saiens.tw</a>，帳號 leo@saiens.tw，密碼與正式機相同。</p></div>
+          </li>
+          <li class="test" id="test-step-2">
+            <div><p class="step-label">步驟 2</p><h3>看一下科目對照</h3><a class="open" href="https://staging.system.saiens.tw/web#action=saiens_accounting.action_acct_expense_category" target="_blank" rel="noopener noreferrer">開啟費用類別科目 <span aria-hidden="true">↗</span></a></div>
+            <div><p class="path">會計 → 帳務自動化 → 成本費用 MVP → 設定 → 費用類別科目</p><ul>
+              <li>已預設 18 類，例如：交通費 → <span class="num">631300</span> 交通費、差旅費 → <span class="num">611400</span>、交際費 → <span class="num">612100</span>、伙食費 → <span class="num">612700</span>、停車費 → <span class="num">680011</span>、行銷費用 → <span class="num">680007</span>、雜支 → <span class="num">631900</span>。</li>
+              <li>科目不對可以直接改，改完下一筆就照新科目。</li>
+            </ul></div>
+          </li>
+          <li class="test" id="test-step-3">
+            <div><p class="step-label">步驟 3</p><h3>建立一筆測試費用</h3><a class="open" href="https://staging.system.saiens.tw/web#action=saiens_accounting.action_acct_expense_quick" target="_blank" rel="noopener noreferrer">開啟快速費用申請 <span aria-hidden="true">↗</span></a></div>
+            <div><p class="path">成本費用 MVP → 快速費用申請</p><ul>
+              <li>申請人選「MVP 測試申請人」（已設定由 Leo 核准，所以 LINE 會推給 Leo）</li>
+              <li>類別選「交通費」，金額 <span class="num">1,280</span>，說明「12/11 高鐵 台北—台中 客戶丈量」，附一張收據照片（隨便一張圖即可）</li>
+              <li>付款方式選「員工代墊」，按「建立並送簽」</li>
+            </ul></div>
+          </li>
+          <li class="test" id="test-step-4">
+            <div><p class="step-label">步驟 4</p><h3>在 LINE 簽核</h3><a class="open" href="https://staging.system.saiens.tw/web#action=saiens_accounting.action_acct_expense_sign_request" target="_blank" rel="noopener noreferrer">開啟簽核追蹤 <span aria-hidden="true">↗</span></a></div>
+            <div><ul>
+              <li>手機會收到山恩官方帳號訊息：【測試機 STAGING】【費用簽核】……</li>
+              <li>點連結：確認金額、類別與科目（<span class="num">631300</span> 交通費）、收據</li>
+              <li>在簽名框手寫簽名 → 按「核准」。也可以試「退回」，要填理由。</li>
+              <li>每個連結只能用一次、7 天內有效。</li>
+            </ul></div>
+          </li>
+          <li class="test" id="test-step-5">
+            <div><p class="step-label">步驟 5</p><h3>確認入帳</h3><a class="open" href="https://staging.system.saiens.tw/web#action=saiens_accounting.action_acct_expense_sheets" target="_blank" rel="noopener noreferrer">開啟費用報表 <span aria-hidden="true">↗</span></a></div>
+            <div><ul>
+              <li>成本費用 MVP → 費用報表：狀態變成已過帳，點進去看分錄</li>
+              <li>借方科目應是 <span class="num">631300</span> 交通費，分析帳戶帶申請人部門</li>
+            </ul></div>
+          </li>
+          <li class="test" id="test-step-6">
+            <div><p class="step-label">步驟 6</p><h3>看案件成本</h3><a class="open" href="https://staging.system.saiens.tw/web#action=saiens_accounting.action_acct_case_cost_report" target="_blank" rel="noopener noreferrer">開啟案件成本 <span aria-hidden="true">↗</span></a></div>
+            <div><ul>
+              <li>成本費用 MVP → 案件成本：每張訂單的收入、成本、毛利與毛利率；可切樞紐分析，依事業體、月份看</li>
+              <li>篩選「毛利為負」可以直接找出異常案件</li>
+            </ul></div>
+          </li>
+          <li class="test" id="test-step-7">
+            <div><p class="step-label">步驟 7</p><h3>追蹤簽核狀態</h3><a class="open" href="https://staging.system.saiens.tw/web#action=saiens_accounting.action_acct_expense_sign_request" target="_blank" rel="noopener noreferrer">開啟費用簽核追蹤 <span aria-hidden="true">↗</span></a></div>
+            <div><ul>
+              <li>成本費用 MVP → 費用簽核追蹤：每個簽核連結的狀態（待簽／已簽／退回／逾期）與 LINE 推播狀態</li>
+              <li>推播失敗或核准人沒綁 LINE 會標出來，可在費用報表按「重新發送 LINE 簽核」</li>
+            </ul></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section wash" id="scope" aria-labelledby="scope-title">
+      <div class="wrap">
+        <div class="section-head"><h2 id="scope-title">這次做了什麼</h2><p>盤點結果</p></div>
+        <div class="inventory">
+          <div><h3>已有、直接沿用</h3><ul>
+            <li>費用報表與核准層級（5 萬以上兩層、禁止自己核准自己、逾期追蹤）</li>
+            <li>事業體與案件分析帳戶、玉禮加工成本月結匯入</li>
+            <li>會計工作台（正式機）：應收、應付、手動憑證</li>
+          </ul></div>
+          <div><h3>這次新增</h3><ul>
+            <li>費用類別 → 會計科目對照表（可自行維護）</li>
+            <li>部門分析帳戶：費用自動帶申請人部門</li>
+            <li>LINE 電子簽核：推播、手機簽名頁、一次性連結、逾期與推播失敗提醒</li>
+            <li>全部核准後自動產生分錄</li>
+            <li>案件成本彙總：收入、成本、毛利、毛利率</li>
+          </ul></div>
+          <div><h3>還沒做</h3><p>MVP 之後</p><ul>
+            <li>同仁自己在 LINE 上申請費用（目前由會計或申請人在 Odoo 建立）</li>
+            <li>收據拍照自動辨識金額與類別</li>
+            <li>進項稅額拆分（目前含稅總額全列費用）</li>
+            <li>上正式機：需要 Leo 測完、確認科目對照後再排</li>
+          </ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="feedback" aria-labelledby="feedback-title">
+      <div class="wrap"><div class="feedback">
+        <h2 id="feedback-title">請 Leo 回饋的三件事</h2>
+        <ol>
+          <li>18 個費用類別與科目對得上山恩實際用法嗎？缺哪些類別？</li>
+          <li>核准層級（誰簽、5 萬以上加簽）符合公司規定嗎？</li>
+          <li>案件成本頁，月結前最想看的是哪幾個數字？</li>
+        </ol>
+        <p class="reply">直接在「營運群｜Saiens 山恩」回覆，或把截圖丟給 Michael。</p>
+      </div></div>
+    </section>
+  </main>
+  <footer><div class="wrap">山恩 Saiens｜財會轉 Odoo 專案｜最後更新 2026-12-11</div></footer>
+  <script>
+    if ('IntersectionObserver' in window) {
+      const links = document.querySelectorAll('nav a');
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          for (const link of links) {
+            if (link.hash === '#' + entry.target.id) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+          }
+        }
+      }, { rootMargin: '-15% 0px -60% 0px' });
+      document.querySelectorAll('main > section').forEach(section => observer.observe(section));
+    }
+  </script>
+</body>
+</html>
