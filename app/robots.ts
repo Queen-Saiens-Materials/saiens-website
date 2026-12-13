@@ -1,18 +1,12 @@
 import type { MetadataRoute } from "next";
-import { PROJECT_PAGES } from "@/lib/project-pages";
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
+      // 內部頁靠頁內 meta noindex 不進索引。這裡刻意不逐條 disallow：
+      // robots.txt 是公開檔，列出路徑等於公告網址；而且被 disallow 的頁面爬蟲讀不到 noindex。
       allow: "/",
-      // 內部頁不進索引（頁內另有 meta noindex 雙保險）
-      disallow: [
-        "/future",
-        "/team-h2",
-        "/odoo-development",
-        ...PROJECT_PAGES.map((slug) => `/${slug}`),
-      ],
     },
     sitemap: "https://saiens.tw/sitemap.xml",
   };
