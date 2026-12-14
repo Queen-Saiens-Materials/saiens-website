@@ -13,6 +13,7 @@ const KPI_PATHS = ["am-weekly", "am", "api/report", "2026-q4-commissions", "2026
 // Saiens CS Genius（客服駕駛艙）：Vercel 專案 saiens-cs-genius，basePath /cs-genius。
 // 2026-10-19 Michael 指示上線到 system.saiens.group/cs-genius；該 app 自帶 /cs-genius 前綴，原樣轉發。
 const CS_GENIUS_ORIGIN = "https://saiens-cs-genius.vercel.app";
+const QSM_SYSTEM_ORIGIN = "https://system.qsm.group";
 
 function getSlugsFromDir(dirPath: string): string[] {
   return fs
@@ -72,11 +73,21 @@ const nextConfig: NextConfig = {
           has: [{ type: "host" as const, value: SHIFT_BOARD_HOST }],
           destination: `${CS_GENIUS_ORIGIN}/cs-genius/:path*`,
         },
+        {
+          source: "/reimbursement-2026-11",
+          has: [{ type: "host" as const, value: SHIFT_BOARD_HOST }],
+          destination: `${QSM_SYSTEM_ORIGIN}/reimbursement-2026-11`,
+        },
+        {
+          source: "/reimbursement-2026-11/:path*",
+          has: [{ type: "host" as const, value: SHIFT_BOARD_HOST }],
+          destination: `${QSM_SYSTEM_ORIGIN}/reimbursement-2026-11/:path*`,
+        },
         // shift-board 的 host 級 catch-all；beforeFiles 的 rewrite 不會因前面規則命中而停止，
         // 所以用 negative lookahead 排除 /qsm-monthly-settlement（含其 basePath 下的 _next 資產）與業務週報路徑（/am-weekly、/am、/api/report），
         // 讓 app/qsm-monthly-settlement/ 的 route handler（月結工作台代理）接手。
         {
-          source: "/:path((?!qsm-monthly-settlement(?:/|$)|am-weekly(?:/|$)|am(?:/|$)|api/report(?:/|$)|2026-q4-commissions(?:/|$)|2026-q4-commission-admin(?:/|$)|sales-updates(?:/|$)|cs-genius(?:/|$)|accounting-mvp(?:/|$)).*)",
+          source: "/:path((?!qsm-monthly-settlement(?:/|$)|am-weekly(?:/|$)|am(?:/|$)|api/report(?:/|$)|2026-q4-commissions(?:/|$)|2026-q4-commission-admin(?:/|$)|sales-updates(?:/|$)|cs-genius(?:/|$)|accounting-mvp(?:/|$)|reimbursement-2026-11(?:/|$)).*)",
           has: [{ type: "host" as const, value: SHIFT_BOARD_HOST }],
           destination: `${SHIFT_BOARD_ORIGIN}/:path`,
         },
