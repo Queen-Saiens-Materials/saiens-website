@@ -67,12 +67,19 @@ function createProfile(seed: number) {
   }));
 }
 
-function createRingPoints(options: ContourOptions, radius: number, profile: ReturnType<typeof createProfile>) {
+function createRingPoints(
+  options: ContourOptions,
+  radius: number,
+  profile: ReturnType<typeof createProfile>
+) {
   return Array.from({ length: options.points }, (_, index) => {
     const angle = (index / options.points) * Math.PI * 2;
     const wave = profile.reduce(
-      (sum, harmonic) => sum + Math.sin(angle * harmonic.frequency + harmonic.phase) * harmonic.amplitude,
-      0,
+      (sum, harmonic) =>
+        sum +
+        Math.sin(angle * harmonic.frequency + harmonic.phase) *
+          harmonic.amplitude,
+      0
     );
     const shapedRadius = radius * (1 + options.roughness * wave);
     return {
@@ -112,7 +119,10 @@ function closedCurve(points: Point[]) {
 export function generateContours(options: ContourOptions) {
   validateOptions(options);
   const profile = createProfile(options.seed);
-  const step = options.rings === 1 ? 0 : (options.radius.max - options.radius.min) / (options.rings - 1);
+  const step =
+    options.rings === 1
+      ? 0
+      : (options.radius.max - options.radius.min) / (options.rings - 1);
 
   return Array.from({ length: options.rings }, (_, index) => {
     const radius = options.radius.min + step * index;

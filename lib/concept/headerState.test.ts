@@ -11,27 +11,54 @@ describe("getConceptHeaderState", () => {
     [40.01, true],
     [12_000, true],
   ])("sets scrolled at scrollY %s", (scrollY, scrolled) => {
-    expect(getConceptHeaderState({
-      scrollY,
-      headerHeight,
-      darkTop: 500,
-      darkBottom: 900,
-    }).scrolled).toBe(scrolled);
+    expect(
+      getConceptHeaderState({
+        scrollY,
+        headerHeight,
+        darkSections: [{ top: 500, bottom: 900 }],
+        heroCovered: false,
+      }).scrolled
+    ).toBe(scrolled);
+  });
+});
+
+describe("getConceptHeaderState dark surfaces", () => {
+  it("detects any dark section crossing the header midpoint", () => {
+    expect(
+      getConceptHeaderState({
+        scrollY: 100,
+        headerHeight,
+        darkSections: [
+          { top: -500, bottom: 20 },
+          { top: 31.99, bottom: 500 },
+        ],
+        heroCovered: false,
+      }).onDark
+    ).toBe(true);
   });
 
-  it.each([
-    [31.99, 500, true],
-    [32, 500, true],
-    [32.01, 500, false],
-    [-500, 31.99, false],
-    [-500, 32, true],
-    [-500, 32.01, true],
-  ])("detects dark section bounds %s to %s at the header midpoint", (darkTop, darkBottom, onDark) => {
-    expect(getConceptHeaderState({
-      scrollY: 100,
-      headerHeight,
-      darkTop,
-      darkBottom,
-    }).onDark).toBe(onDark);
+  it("stays light between multiple dark sections", () => {
+    expect(
+      getConceptHeaderState({
+        scrollY: 100,
+        headerHeight,
+        darkSections: [
+          { top: -500, bottom: 31.99 },
+          { top: 32.01, bottom: 500 },
+        ],
+        heroCovered: false,
+      }).onDark
+    ).toBe(false);
+  });
+
+  it("treats the hero as dark once its image covers the header", () => {
+    expect(
+      getConceptHeaderState({
+        scrollY: 10,
+        headerHeight,
+        darkSections: [],
+        heroCovered: true,
+      }).onDark
+    ).toBe(true);
   });
 });

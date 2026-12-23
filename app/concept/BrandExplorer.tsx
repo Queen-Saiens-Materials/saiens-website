@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 
 import { conceptBrands } from "./content";
@@ -15,93 +16,196 @@ function BrandName({ brand }: { brand: Brand }) {
   );
 }
 
-function MobileSpecs({ brand }: { brand: Brand }) {
+function DimensionLine({
+  axis,
+  value,
+}: {
+  axis: "width" | "height";
+  value: number;
+}) {
   return (
-    <dl className="cx-brand-mobile-specs">
-      <div><dt>尺寸</dt><dd>{brand.dimensions.label}</dd></div>
-      <div><dt>厚度</dt><dd>{brand.displayThickness}</dd></div>
-      {brand.scope ? <div><dt>用途</dt><dd>{brand.scope}</dd></div> : null}
-      <div><dt>特性</dt><dd>{brand.features}</dd></div>
-    </dl>
+    <span
+      className={`cx-dimension-line cx-dimension-line-${axis}`}
+      aria-hidden="true"
+    >
+      <span className="cx-dimension-value">{value} cm</span>
+    </span>
   );
 }
 
-function BrandRow({ brand, onActivate }: { brand: Brand; onActivate: () => void }) {
-  const contents = (
-    <>
-      <span className="cx-brand-number">{brand.number}</span>
-      <BrandName brand={brand} />
-      <span className="cx-brand-measurements">
-        <span>{brand.dimensions.label}</span>
-        <span>{brand.displayThickness}</span>
-      </span>
-      {brand.href !== "#" ? <span className="cx-brand-arrow" aria-hidden="true">↗</span> : null}
-      <MobileSpecs brand={brand} />
-    </>
-  );
-
-  return brand.href !== "#" ? (
-    <a
-      className="cx-brand-row"
-      href={brand.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`${brand.name}（另開新視窗）`}
-      onMouseEnter={onActivate}
-      onFocus={onActivate}
+function ProductVisual({
+  brand,
+  mobile = false,
+}: {
+  brand: Brand;
+  mobile?: boolean;
+}) {
+  return (
+    <div
+      className={`cx-spec-visual${brand.product ? "" : " cx-spec-empty"}`}
+      aria-hidden="true"
     >
-      {contents}
-    </a>
-  ) : (
-    <div className="cx-brand-row" tabIndex={0} onMouseEnter={onActivate} onFocus={onActivate}>
-      {contents}
+      {brand.product ? (
+        <Image
+          src={brand.product.image}
+          alt=""
+          fill
+          sizes={
+            mobile
+              ? "(max-width: 1023px) calc(100vw - 5rem), 1px"
+              : "(min-width: 1024px) 520px, 1px"
+          }
+        />
+      ) : null}
+      <span className="cx-frame-edge cx-frame-top" />
+      <span className="cx-frame-edge cx-frame-right" />
+      <span className="cx-frame-edge cx-frame-bottom" />
+      <span className="cx-frame-edge cx-frame-left" />
+      <DimensionLine axis="width" value={brand.dimensions.width} />
+      <DimensionLine axis="height" value={brand.dimensions.height} />
     </div>
   );
 }
 
-function SpecDiagram({ brand, diagramKey }: { brand: Brand; diagramKey: number }) {
-  const drawingWidth = 384;
-  const drawingHeight = drawingWidth * (brand.dimensions.height / brand.dimensions.width);
-  const drawingX = 88;
-  const drawingY = 78 + (192 - drawingHeight) / 2;
-  const drawingBottom = drawingY + drawingHeight;
-  const drawingRight = drawingX + drawingWidth;
-  const dimensionTop = drawingY - 30;
-
+function SpecDetails({ brand }: { brand: Brand }) {
   return (
-    <div className="cx-spec" key={diagramKey} aria-live="polite">
-      <p className="cx-spec-brand">{brand.name}</p>
-      <svg className="cx-spec-drawing" viewBox="0 0 560 340" role="img" aria-label={`${brand.name} 石板規格圖`}>
-        <g className="cx-spec-lines" fill="none">
-          <rect x={drawingX} y={drawingY} width={drawingWidth} height={drawingHeight} pathLength="1" />
-          <path d={`M ${drawingX} ${dimensionTop} L ${drawingRight} ${dimensionTop} M ${drawingX} ${dimensionTop - 9} L ${drawingX} ${dimensionTop + 9} M ${drawingRight} ${dimensionTop - 9} L ${drawingRight} ${dimensionTop + 9}`} pathLength="1" />
-          <path d={`M 55 ${drawingY} L 55 ${drawingBottom} M 46 ${drawingY} L 64 ${drawingY} M 46 ${drawingBottom} L 64 ${drawingBottom}`} pathLength="1" />
-        </g>
-        <text x="280" y={dimensionTop - 14} textAnchor="middle">{brand.dimensions.width} cm</text>
-        <text x="30" y="174" textAnchor="middle" transform="rotate(-90 30 174)">{brand.dimensions.height} cm</text>
-      </svg>
-      <dl className="cx-spec-details">
-        <div><dt>厚度</dt><dd>{brand.displayThickness}</dd></div>
-        {brand.scope ? <div><dt>用途</dt><dd>{brand.scope}</dd></div> : null}
-        <div><dt>特性</dt><dd>{brand.features}</dd></div>
-      </dl>
+    <dl className="cx-spec-details">
+      <div>
+        <dt>厚度</dt>
+        <dd>{brand.displayThickness}</dd>
+      </div>
+      {brand.scope ? (
+        <div>
+          <dt>用途</dt>
+          <dd>{brand.scope}</dd>
+        </div>
+      ) : null}
+      <div>
+        <dt>特性</dt>
+        <dd>{brand.features}</dd>
+      </div>
+    </dl>
+  );
+}
+
+function AccessibleSpecs({ brand }: { brand: Brand }) {
+  return (
+    <span className="cx-visually-hidden">
+      尺寸 {brand.dimensions.label}；厚度 {brand.displayThickness}；
+      {brand.scope ? `用途 ${brand.scope}；` : ""}
+      特性 {brand.features}。
+      {brand.href !== "#" ? "（另開新視窗）" : ""}
+    </span>
+  );
+}
+
+function MobileSpecs({ brand }: { brand: Brand }) {
+  return (
+    <div className="cx-brand-mobile-specs" aria-hidden="true">
+      <ProductVisual brand={brand} mobile />
+      {brand.product ? (
+        <p className="cx-product-label">
+          {brand.product.code}｜{brand.product.name}
+        </p>
+      ) : null}
+      <SpecDetails brand={brand} />
+    </div>
+  );
+}
+
+function RowContents({ brand }: { brand: Brand }) {
+  return (
+    <>
+      <span className="cx-brand-number">{brand.number}</span>
+      <BrandName brand={brand} />
+      <span className="cx-brand-measurements" aria-hidden="true">
+        <span>{brand.dimensions.label}</span>
+        <span>{brand.displayThickness}</span>
+      </span>
+      {brand.href !== "#" ? (
+        <span className="cx-brand-arrow" aria-hidden="true">
+          ↗
+        </span>
+      ) : (
+        <span />
+      )}
+      <AccessibleSpecs brand={brand} />
+      <MobileSpecs brand={brand} />
+    </>
+  );
+}
+
+function BrandRow({
+  brand,
+  onActivate,
+}: {
+  brand: Brand;
+  onActivate: () => void;
+}) {
+  if (brand.href !== "#") {
+    return (
+      <a
+        className="cx-brand-row"
+        href={brand.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        onMouseEnter={onActivate}
+        onFocus={onActivate}
+      >
+        <RowContents brand={brand} />
+      </a>
+    );
+  }
+  return (
+    <button
+      className="cx-brand-row"
+      type="button"
+      onMouseEnter={onActivate}
+      onFocus={onActivate}
+      onClick={onActivate}
+    >
+      <RowContents brand={brand} />
+    </button>
+  );
+}
+
+function SpecPanel({ brand }: { brand: Brand }) {
+  return (
+    <div className="cx-spec-panel">
+      <div aria-hidden="true">
+        <ProductVisual brand={brand} />
+        {brand.product ? (
+          <p className="cx-product-label">
+            {brand.product.code}｜{brand.product.name}
+          </p>
+        ) : null}
+        <SpecDetails brand={brand} />
+      </div>
     </div>
   );
 }
 
 export default function BrandExplorer() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const activeBrand = conceptBrands[activeIndex];
-
   return (
     <div className="cx-brand-explorer">
       <div className="cx-brand-list">
         {conceptBrands.map((brand, index) => (
-          <BrandRow key={brand.name} brand={brand} onActivate={() => setActiveIndex(index)} />
+          <BrandRow
+            key={brand.name}
+            brand={brand}
+            onActivate={() => setActiveIndex(index)}
+          />
         ))}
       </div>
       <div className="cx-brand-stage">
-        <SpecDiagram brand={activeBrand} diagramKey={activeIndex} />
+        <p className="cx-spec-brand" aria-live="polite">
+          {conceptBrands[activeIndex].name}
+        </p>
+        <SpecPanel
+          brand={conceptBrands[activeIndex]}
+          key={conceptBrands[activeIndex].name}
+        />
       </div>
     </div>
   );

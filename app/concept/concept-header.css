@@ -5,12 +5,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 64px;
+  min-height: var(--cx-header-height);
   padding: 10px clamp(1.25rem, 5vw, 5rem);
   background-color: transparent;
   color: var(--cx-text);
   pointer-events: none;
-  transition: background-color 200ms var(--cx-ease-ui), color 200ms var(--cx-ease-ui);
+  transition: background-color 200ms var(--cx-ease-ui),
+    color 200ms var(--cx-ease-ui);
 }
 
 .cx .cx-site-header.cx-on-dark {
@@ -18,22 +19,24 @@
 }
 
 .cx .cx-site-header.cx-scrolled {
-  background-color: var(--cx-header-surface);
+  background-color: var(--cx-header-light);
 }
 
 .cx .cx-site-header.cx-scrolled.cx-on-dark {
-  background-color: var(--cx-header-surface-dark);
+  background-color: var(--cx-header-dark);
 }
 
-@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+@supports (
+  (-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))
+) {
   .cx .cx-site-header.cx-scrolled {
-    background-color: var(--cx-header-surface-glass);
+    background-color: var(--cx-header-light-glass);
     -webkit-backdrop-filter: saturate(180%) blur(16px);
     backdrop-filter: saturate(180%) blur(16px);
   }
 
   .cx .cx-site-header.cx-scrolled.cx-on-dark {
-    background-color: var(--cx-header-surface-dark-glass);
+    background-color: var(--cx-header-dark-glass);
   }
 }
 
@@ -77,22 +80,24 @@
 
 .cx .cx-nav a {
   display: inline-flex;
+  min-width: 44px;
   align-items: center;
+  justify-content: center;
   min-height: 44px;
   text-decoration: none;
   text-underline-offset: 5px;
-  transition: color 200ms var(--cx-ease-ui), opacity 200ms var(--cx-ease-ui);
+  transition: color 200ms var(--cx-ease-ui);
 }
 
 .cx .cx-nav a:hover {
-  color: var(--cx-moss);
+  color: inherit;
   text-decoration: underline;
 }
 
 .cx .cx-on-dark .cx-nav a:hover {
-  color: var(--cx-moss-soft);
+  color: var(--cx-paper);
 }
 
-.cx .cx-nav-back {
-  opacity: 0.58;
+.cx .cx-on-dark :focus-visible {
+  outline-color: var(--cx-paper);
 }

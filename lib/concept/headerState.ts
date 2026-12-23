@@ -1,8 +1,8 @@
 export interface ConceptHeaderStateInput {
   scrollY: number;
   headerHeight: number;
-  darkTop: number;
-  darkBottom: number;
+  darkSections: readonly { top: number; bottom: number }[];
+  heroCovered: boolean;
 }
 
 export interface ConceptHeaderState {
@@ -13,12 +13,16 @@ export interface ConceptHeaderState {
 export function getConceptHeaderState({
   scrollY,
   headerHeight,
-  darkTop,
-  darkBottom,
+  darkSections,
+  heroCovered,
 }: ConceptHeaderStateInput): ConceptHeaderState {
   const headerMidpoint = headerHeight / 2;
   return {
     scrolled: scrollY > 40,
-    onDark: darkTop <= headerMidpoint && darkBottom >= headerMidpoint,
+    onDark:
+      heroCovered ||
+      darkSections.some(
+        ({ top, bottom }) => top <= headerMidpoint && bottom >= headerMidpoint
+      ),
   };
 }

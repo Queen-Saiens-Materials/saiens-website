@@ -5,7 +5,8 @@ export interface SlabDimensions {
   label: string;
 }
 
-const SLAB_SPEC_PATTERN = /^\s*(\d+(?:\.\d+)?)\s*[x×]\s*(\d+(?:\.\d+)?)\s*(cm)\s*$/i;
+const SLAB_SPEC_PATTERN =
+  /^\s*(\d+(?:\.\d+)?)\s*[x×]\s*(\d+(?:\.\d+)?)\s*(cm)\s*$/i;
 
 export function formatMeasurements(value: string): string {
   return value.replace(/(\d+(?:\.\d+)?)\s*cm/gi, "$1\u00a0cm");
