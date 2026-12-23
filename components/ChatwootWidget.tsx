@@ -18,7 +18,7 @@ declare global {
 export default function ChatwootWidget() {
   const pathname = usePathname();
   if (!BASE_URL || !WEBSITE_TOKEN) return null;
-  if (pathname?.startsWith("/jp")) return null;
+  if (pathname?.startsWith("/jp") || pathname?.startsWith("/concept")) return null;
 
   return (
     <Script

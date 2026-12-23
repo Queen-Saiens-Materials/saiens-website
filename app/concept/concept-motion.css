@@ -1,0 +1,84 @@
+@keyframes cx-scroll-line {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes cx-failsafe-visible {
+  to {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+
+@keyframes cx-failsafe-path {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes cx-spec-reveal {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes cx-draw-edge {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes cx-draw-edge-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .cx:not(.cx-motion-ready):not([data-cx-motion-failed])
+    .cx-hero-contours
+    path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: cx-failsafe-path 1ms 3s forwards;
+  }
+
+  .cx:not(.cx-motion-ready):not([data-cx-motion-failed]) .cx-title-mask > span {
+    transform: translateY(110%);
+    animation: cx-failsafe-visible 1ms 3s forwards;
+  }
+
+  .cx:not(.cx-motion-ready):not([data-cx-motion-failed]) .cx-hero-small {
+    opacity: 0;
+    visibility: hidden;
+    animation: cx-failsafe-visible 1ms 3s forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx .cx-scroll-cue i,
+  .cx .cx-spec-panel,
+  .cx .cx-spec-panel .cx-frame-edge,
+  .cx .cx-spec-panel .cx-dimension-line {
+    animation: none;
+  }
+}

@@ -1,0 +1,286 @@
+body:has(.cx) > header,
+body:has(.cx) > footer {
+  display: none;
+}
+
+.cx {
+  --cx-paper: #f4f1ec;
+  --cx-paper-soft: #e7e2db;
+  --cx-ink: #242120;
+  --cx-ink-2: rgba(36, 33, 32, 0.72);
+  --cx-line: rgba(36, 33, 32, 0.2);
+  --cx-stone: #c8c3bc;
+  --cx-moss: #4e6059;
+  --cx-moss-hover: #34443f;
+  --cx-moss-soft: #879793;
+  --cx-paper-72: rgba(244, 241, 236, 0.72);
+  --cx-paper-50: rgba(244, 241, 236, 0.5);
+  --cx-paper-20: rgba(244, 241, 236, 0.2);
+  --cx-hero-shade: rgba(36, 33, 32, 0.58);
+  --cx-header-light: rgba(244, 241, 236, 0.94);
+  --cx-header-light-glass: rgba(244, 241, 236, 0.82);
+  --cx-header-dark: rgba(36, 33, 32, 0.94);
+  --cx-header-dark-glass: rgba(36, 33, 32, 0.82);
+  --cx-surface: var(--cx-paper);
+  --cx-text: var(--cx-ink);
+  --cx-text-2: var(--cx-ink-2);
+  --cx-rule: var(--cx-line);
+  --cx-focus: var(--cx-moss);
+  --cx-ease-ui: ease-out;
+  --cx-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --cx-z-media: 1;
+  --cx-z-content: 2;
+  --cx-z-overlay: 3;
+  --cx-z-control: 4;
+  --cx-z-header: 30;
+  --cx-header-height: 64px;
+  --cx-footer-height: 68px;
+  --cx-gutter: clamp(1.25rem, 5vw, 5rem);
+  min-width: 0;
+  overflow: clip;
+  background: var(--cx-surface);
+  color: var(--cx-text);
+  font-family: var(--font-noto-tc), sans-serif;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.cx .cx-dark {
+  --cx-surface: var(--cx-ink);
+  --cx-text: var(--cx-paper);
+  --cx-text-2: var(--cx-paper-72);
+  --cx-rule: var(--cx-paper-20);
+  --cx-focus: var(--cx-paper);
+  color: var(--cx-text);
+}
+
+.cx *,
+.cx *::before,
+.cx *::after {
+  box-sizing: border-box;
+}
+
+.cx a {
+  color: inherit;
+}
+
+.cx :focus-visible {
+  outline: 2px solid var(--cx-focus);
+  outline-offset: 5px;
+}
+
+.cx .cx-container {
+  width: min(100%, 1200px);
+  margin-inline: auto;
+  padding-inline: var(--cx-gutter);
+}
+
+.cx .cx-eyebrow,
+.cx .cx-story-number,
+.cx .cx-brand-number {
+  margin: 0;
+  font-family: var(--font-jost), sans-serif;
+  font-size: clamp(0.75rem, 0.8vw, 0.8125rem);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.cx .cx-eyebrow {
+  color: var(--cx-text-2);
+}
+
+.cx .cx-display,
+.cx .cx-heading,
+.cx .cx-mission-sentence,
+.cx .cx-brand-name-zh {
+  font-family: var(--font-cx-serif), serif;
+  font-weight: 500;
+}
+
+.cx .cx-display {
+  margin: 0;
+  font-size: clamp(2.75rem, 8.4vw, 8rem);
+  line-height: 1.14;
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+}
+
+.cx .cx-heading {
+  margin: 1rem 0 0;
+  font-size: clamp(2rem, 4.6vw, 4rem);
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+.cx .cx-section-heading {
+  padding-bottom: clamp(3.5rem, 7vw, 6rem);
+}
+
+.cx .cx-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.cx .cx-contours {
+  width: 100%;
+  height: 100%;
+}
+
+.cx .cx-contours path {
+  stroke: var(--cx-rule);
+  stroke-width: 1px;
+}
+
+.cx .cx-media-figure {
+  margin: 0;
+}
+
+.cx .cx-focused-image {
+  --cx-image-aspect: var(--cx-image-aspect-m);
+  --cx-image-x: var(--cx-image-x-m);
+  --cx-image-y: var(--cx-image-y-m);
+  --cx-image-zoom: var(--cx-image-zoom-m);
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--cx-image-aspect);
+  background: var(--cx-stone);
+}
+
+.cx .cx-image-motion-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.cx .cx-image-motion-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--cx-image-x) var(--cx-image-y);
+  transform: scale(var(--cx-image-zoom));
+  transform-origin: var(--cx-image-x) var(--cx-image-y);
+}
+
+@media (min-width: 1024px) {
+  .cx .cx-focused-image {
+    --cx-image-aspect: var(--cx-image-aspect-d);
+    --cx-image-x: var(--cx-image-x-d);
+    --cx-image-y: var(--cx-image-y-d);
+    --cx-image-zoom: var(--cx-image-zoom-d);
+  }
+}
+
+.cx .cx-media-figure figcaption,
+.cx .cx-product-label,
+.cx .cx-closing-caption {
+  margin: 0.75rem 0 0;
+  color: var(--cx-text-2);
+  font-size: clamp(0.75rem, 0.8vw, 0.8125rem);
+  line-height: 1.5;
+}
+
+.cx .cx-text-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--cx-moss);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: color 200ms var(--cx-ease-ui);
+}
+
+.cx .cx-dark .cx-text-link {
+  color: var(--cx-paper);
+}
+.cx .cx-text-link:hover {
+  color: var(--cx-moss-hover);
+}
+.cx .cx-dark .cx-text-link:hover {
+  color: var(--cx-paper);
+  text-decoration-thickness: 2px;
+}
+
+.cx .cx-button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  background: var(--cx-moss);
+  color: var(--cx-paper);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 200ms var(--cx-ease-ui),
+    transform 200ms var(--cx-ease-ui);
+}
+
+.cx .cx-button:hover {
+  background: var(--cx-moss-hover);
+  transform: translateY(-2px);
+}
+
+.cx .cx-frame-edge {
+  position: absolute;
+  z-index: var(--cx-z-control);
+  display: block;
+  background: var(--cx-moss);
+  transform-origin: left center;
+}
+
+.cx .cx-frame-top,
+.cx .cx-frame-bottom {
+  width: 100%;
+  height: 1px;
+}
+.cx .cx-frame-right,
+.cx .cx-frame-left {
+  width: 1px;
+  height: 100%;
+  transform-origin: center top;
+}
+.cx .cx-frame-top {
+  inset: 0 0 auto;
+}
+.cx .cx-frame-right {
+  inset: 0 0 0 auto;
+}
+.cx .cx-frame-bottom {
+  inset: auto 0 0;
+  transform-origin: right center;
+}
+.cx .cx-frame-left {
+  inset: 0 auto 0 0;
+  transform-origin: center bottom;
+}
+
+.cx .cx-footer {
+  display: flex;
+  height: var(--cx-footer-height);
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.75rem var(--cx-gutter);
+  border-top: 1px solid var(--cx-rule);
+  color: var(--cx-text-2);
+  font-size: 0.75rem;
+}
+
+.cx .cx-footer a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: baseline;
+  padding-top: 0.75rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
