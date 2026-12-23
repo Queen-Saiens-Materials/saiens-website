@@ -1,0 +1,65 @@
+@keyframes cx-scroll-line {
+  0%, 100% { transform: scaleY(0.3); opacity: 0.45; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes cx-draw-spec {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes cx-failsafe-visible {
+  to { opacity: 1; visibility: visible; transform: none; }
+}
+
+@keyframes cx-failsafe-path {
+  to { stroke-dashoffset: 0; }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .cx:not(.cx-motion-ready) .cx-hero-contours path,
+  .cx:not(.cx-motion-ready) .cx-closing-contours path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: cx-failsafe-path 1ms 4s forwards;
+  }
+
+  .cx:not(.cx-motion-ready) .cx-title-mask > span {
+    transform: translateY(110%);
+    animation: cx-failsafe-visible 1ms 4s forwards;
+  }
+
+  .cx:not(.cx-motion-ready) .cx-hero-slab span {
+    transform: scale(0);
+    animation: cx-failsafe-visible 1ms 4s forwards;
+  }
+
+  .cx:not(.cx-motion-ready) .cx-closing-slab rect {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: cx-failsafe-path 1ms 4s forwards;
+  }
+
+  .cx:not(.cx-motion-ready) .cx-mission-part {
+    animation: cx-failsafe-visible 1ms 4s forwards;
+  }
+
+  .cx .cx-story-layer-1,
+  .cx .cx-story-layer-2 {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .cx:not(.cx-motion-ready) .cx-hero-small,
+  .cx:not(.cx-motion-ready) .cx-reveal {
+    opacity: 0;
+    visibility: hidden;
+    animation: cx-failsafe-visible 1ms 4s forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx .cx-scroll-cue i,
+  .cx .cx-spec-lines > * {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
