@@ -12,13 +12,20 @@ export function formatMeasurements(value: string): string {
   return value.replace(/(\d+(?:\.\d+)?)\s*cm/gi, "$1\u00a0cm");
 }
 
-export function parseSlabSpec(spec: string): SlabDimensions {
+export function parseSlabSpec(spec: string): SlabDimensions | null {
   const match = SLAB_SPEC_PATTERN.exec(spec);
-  if (!match) throw new Error(`Invalid slab spec: ${spec}`);
+  if (!match) return null;
 
   const width = Number(match[1]);
   const height = Number(match[2]);
-  if (width <= 0 || height <= 0) throw new Error(`Invalid slab spec: ${spec}`);
+  if (
+    !Number.isFinite(width) ||
+    !Number.isFinite(height) ||
+    width <= 0 ||
+    height <= 0
+  ) {
+    return null;
+  }
 
   return {
     width,

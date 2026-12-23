@@ -11,11 +11,6 @@ const BRAND_PRODUCT_CODES: Readonly<Record<string, string | null>> = {
   "Atlas Plan 亞特蘭石": null,
 };
 
-export function getBrandProduct(
-  brandName: string,
-  products: readonly ProductImage[]
-): ProductImage | null {
-  const code = BRAND_PRODUCT_CODES[brandName];
-  if (!code) return null;
-  return products.find((product) => product.code === code) ?? null;
+export function getBrandProductCode(brandName: string) {
+  return BRAND_PRODUCT_CODES[brandName] ?? null;
 }

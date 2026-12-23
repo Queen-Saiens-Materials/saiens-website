@@ -27,8 +27,8 @@ export function setupMission() {
     },
   });
   timeline.fromTo(
-    ".cx-mission-visual img",
-    { scale: 1.16, yPercent: 4 },
+    ".cx-mission-visual .cx-image-motion-layer",
+    { scale: 1.08, yPercent: 4 },
     { scale: 1.08, yPercent: -4, duration: 2.2, ease: "none" },
     0
   );
@@ -56,18 +56,5 @@ export function setupMissionMobile() {
       },
     }
   );
-  gsap.fromTo(
-    ".cx-mission-visual img",
-    { scale: 1.12 },
-    {
-      scale: 1.08,
-      duration: 0.85,
-      ease: "expo.out",
-      scrollTrigger: {
-        trigger: ".cx-mission-visual",
-        start: "top 88%",
-        once: true,
-      },
-    }
-  );
+  gsap.set(".cx-mission-visual .cx-image-motion-layer", { scale: 1.08 });
 }

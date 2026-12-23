@@ -1,20 +1,23 @@
 import { describe, expect, it } from "vitest";
 
-import { formatConceptPostDate } from "./postDate";
+import { getConceptPostDate } from "./postDate";
 
-describe("formatConceptPostDate", () => {
+describe("getConceptPostDate", () => {
   it.each([
     ["2025-12-22", "2025 年 12 月 22 日"],
     ["2024-02-29", "2024 年 2 月 29 日"],
     ["2019-01-03", "2019 年 1 月 3 日"],
   ])("formats %s as a Chinese date", (date, expected) => {
-    expect(formatConceptPostDate(date)).toBe(expected);
+    expect(getConceptPostDate(date)).toEqual({
+      dateTime: date,
+      label: expected,
+    });
   });
 
   it.each(["2025-02-29", "2025/12/22", "not-a-date"])(
-    "rejects invalid post date %s",
+    "keeps invalid post date %s as label without dateTime",
     (date) => {
-      expect(() => formatConceptPostDate(date)).toThrow(/date/i);
+      expect(getConceptPostDate(date)).toEqual({ label: date });
     }
   );
 });

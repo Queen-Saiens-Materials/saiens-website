@@ -34,6 +34,7 @@ body:has(.cx) > footer {
   --cx-z-control: 4;
   --cx-z-header: 30;
   --cx-header-height: 64px;
+  --cx-footer-height: 68px;
   --cx-gutter: clamp(1.25rem, 5vw, 5rem);
   min-width: 0;
   overflow: clip;
@@ -144,16 +145,38 @@ body:has(.cx) > footer {
   margin: 0;
 }
 
-.cx .cx-media-box {
+.cx .cx-focused-image {
+  --cx-image-aspect: var(--cx-image-aspect-m);
+  --cx-image-x: var(--cx-image-x-m);
+  --cx-image-y: var(--cx-image-y-m);
+  --cx-image-zoom: var(--cx-image-zoom-m);
   position: relative;
   overflow: hidden;
+  aspect-ratio: var(--cx-image-aspect);
   background: var(--cx-stone);
 }
 
-.cx .cx-media-box img {
+.cx .cx-image-motion-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.cx .cx-image-motion-layer img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: var(--cx-image-x) var(--cx-image-y);
+  transform: scale(var(--cx-image-zoom));
+  transform-origin: var(--cx-image-x) var(--cx-image-y);
+}
+
+@media (min-width: 1024px) {
+  .cx .cx-focused-image {
+    --cx-image-aspect: var(--cx-image-aspect-d);
+    --cx-image-x: var(--cx-image-x-d);
+    --cx-image-y: var(--cx-image-y-d);
+    --cx-image-zoom: var(--cx-image-zoom-d);
+  }
 }
 
 .cx .cx-media-figure figcaption,
@@ -244,7 +267,7 @@ body:has(.cx) > footer {
 
 .cx .cx-footer {
   display: flex;
-  min-height: 68px;
+  height: var(--cx-footer-height);
   align-items: baseline;
   justify-content: space-between;
   padding: 0.75rem var(--cx-gutter);

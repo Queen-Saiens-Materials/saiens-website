@@ -159,10 +159,7 @@ export function setupHeroPin(root: HTMLElement, scheduleHeader: () => void) {
   const windowElement = root.querySelector<HTMLElement>(
     "[data-cx-hero-window]"
   );
-  const contourClip = root.querySelector<HTMLElement>(
-    "[data-cx-hero-contour-clip]"
-  );
-  if (!windowElement || !contourClip) return;
+  if (!windowElement) return;
   setFrameGeometry(root);
   const timeline = gsap.timeline({
     onUpdate: scheduleHeader,
@@ -178,5 +175,5 @@ export function setupHeroPin(root: HTMLElement, scheduleHeader: () => void) {
       onScrubComplete: scheduleHeader,
     },
   });
-  addHeroExpansion(timeline, root, [windowElement, contourClip]);
+  addHeroExpansion(timeline, root, [windowElement]);
 }

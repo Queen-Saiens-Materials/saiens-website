@@ -1,37 +1,30 @@
-import Image from "next/image";
-
 import ContourMap from "../ContourMap";
+import FocusedImage from "../FocusedImage";
 import { conceptCopy, storyChapters } from "../content";
 
 type Chapter = (typeof storyChapters)[number];
 
 function StoryImage({
   chapter,
-  compact = false,
 }: {
   chapter: Chapter;
-  compact?: boolean;
 }) {
   const image = chapter.image;
+  const zoomed = (image.crop?.desktop.focus.zoom ?? 1) > 1;
   return (
-    <div
-      className={`cx-story-image${compact ? " cx-story-image-compact" : ""}`}
+    <FocusedImage
+      image={image}
+      className="cx-story-image"
+      sizes={
+        zoomed
+          ? "(max-width: 1023px) 145vw, (max-width: 1440px) 81.2vw, (max-width: 1920px) 75.4vw, 1902px"
+          : "(max-width: 1023px) 100vw, (max-width: 1440px) 56vw, (max-width: 1920px) 52vw, 1312px"
+      }
     >
-      <Image
-        src={image.src}
-        alt={image.alt}
-        fill
-        sizes={
-          compact
-            ? "(max-width: 1023px) 100vw, 55vw"
-            : "(max-width: 1440px) 56vw, (max-width: 1920px) 52vw, 1312px"
-        }
-        style={{ objectPosition: image.position }}
-      />
       {chapter.number === "01" ? (
         <ContourMap className="cx-story-image-contours" compact />
       ) : null}
-    </div>
+    </FocusedImage>
   );
 }
 
@@ -52,6 +45,8 @@ function ChapterCopy({ chapter }: { chapter: Chapter }) {
 }
 
 export default function StorySection() {
+  if (storyChapters.length === 0) return null;
+
   return (
     <section
       className="cx-story"
@@ -66,7 +61,7 @@ export default function StorySection() {
       <div className="cx-container cx-story-fallback">
         {storyChapters.map((chapter) => (
           <article className="cx-story-card cx-reveal" key={chapter.number}>
-            <StoryImage chapter={chapter} compact />
+            <StoryImage chapter={chapter} />
             <ChapterCopy chapter={chapter} />
           </article>
         ))}
@@ -83,11 +78,8 @@ export default function StorySection() {
           ))}
         </div>
         <div className="cx-story-stage">
-          {storyChapters.map((chapter, index) => (
-            <div
-              className={`cx-story-layer cx-story-layer-${index}`}
-              key={chapter.number}
-            >
+          {storyChapters.map((chapter) => (
+            <div className="cx-story-layer" key={chapter.number}>
               <StoryImage chapter={chapter} />
             </div>
           ))}

@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 
 import ContourMap from "../ContourMap";
+import FocusedImage from "../FocusedImage";
 import { proofImage, trustContent } from "../content";
 
 function ProofStats() {
@@ -24,14 +24,16 @@ function ProofStats() {
           <span>25 年</span>
         </dd>
       </div>
-      <div>
-        <dt>
-          國際認證<small>{names.join("、")}</small>
-        </dt>
-        <dd>
-          <span>4 項</span>
-        </dd>
-      </div>
+      {names.length > 0 ? (
+        <div>
+          <dt>
+            國際認證<small>{names.join("、")}</small>
+          </dt>
+          <dd>
+            <span>{names.length} 項</span>
+          </dd>
+        </div>
+      ) : null}
     </dl>
   );
 }
@@ -44,15 +46,11 @@ export default function ProofSection() {
       aria-labelledby="cx-proof-title"
       data-cx-dark
     >
-      <div className="cx-proof-image">
-        <Image
-          src={proofImage.src}
-          alt={proofImage.alt}
-          fill
-          sizes="(max-width: 1023px) 100vw, (max-width: 1440px) 78vw, 60vw"
-          style={{ objectPosition: proofImage.position }}
-        />
-      </div>
+      <FocusedImage
+        image={proofImage}
+        className="cx-proof-image"
+        sizes="(max-width: 1023px) 100vw, 85vw"
+      />
       <ContourMap className="cx-proof-contours" compact />
       <div className="cx-proof-copy">
         <p className="cx-eyebrow">您可以放心交給 Saiens</p>
@@ -61,7 +59,10 @@ export default function ProofSection() {
         </h2>
         <p className="cx-proof-body">{trustContent.body}</p>
         <ProofStats />
-        <Link className="cx-text-link" href="/guarantees-and-warranties">
+        <Link prefetch={false}
+          className="cx-text-link"
+          href="/guarantees-and-warranties"
+        >
           查看品質保證說明 ›
         </Link>
       </div>

@@ -1,9 +1,5 @@
 .cx .cx-hero {
-  --cx-hero-copy-block: 32rem;
   --cx-hero-mobile-top: 6rem;
-  --cx-hero-media-top: calc(
-    var(--cx-hero-mobile-top) + var(--cx-hero-copy-block)
-  );
   position: relative;
   display: grid;
   min-height: max(100svh, 44rem);
@@ -94,14 +90,15 @@
 
 .cx .cx-hero-video {
   background: transparent;
+  opacity: 0;
 }
 
 .cx .cx-hero-video.cx-hero-video-managed {
-  opacity: 0;
   transition: opacity 200ms var(--cx-ease-ui);
 }
 
-.cx .cx-hero-video.cx-hero-video-managed.cx-hero-video-playing {
+.cx .cx-hero-video.cx-hero-video-playing,
+.cx .cx-hero-video-noscript {
   opacity: 1;
 }
 
@@ -152,8 +149,10 @@
 
 .cx .cx-hero-contour-clip {
   position: absolute;
+  z-index: var(--cx-z-content);
   inset: 0;
-  clip-path: inset(0% 0% 0% 48%);
+  overflow: hidden;
+  pointer-events: none;
 }
 
 .cx .cx-hero-contours {

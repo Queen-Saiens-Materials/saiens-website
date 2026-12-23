@@ -1,9 +1,14 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 
-import { conceptBrands } from "./content";
+import ContourMap from "./ContourMap";
+import FocusedImage from "./FocusedImage";
+import {
+  brandImageCrops,
+  conceptBrands,
+  defaultBrandImageCrop,
+} from "./content";
 
 type Brand = (typeof conceptBrands)[number];
 
@@ -40,58 +45,74 @@ function ProductVisual({
   brand: Brand;
   mobile?: boolean;
 }) {
+  const crop = brand.product
+    ? brandImageCrops[brand.product.code] ?? defaultBrandImageCrop
+    : defaultBrandImageCrop;
+  const zoomed = crop.desktop.focus.zoom > 1;
   return (
-    <div
+    <span
       className={`cx-spec-visual${brand.product ? "" : " cx-spec-empty"}`}
       aria-hidden="true"
     >
       {brand.product ? (
-        <Image
-          src={brand.product.image}
-          alt=""
-          fill
+        <FocusedImage
+          image={{
+            src: brand.product.image,
+            alt: "",
+            width: 1,
+            height: 1,
+            crop,
+          }}
+          decorative
+          className="cx-spec-image"
           sizes={
             mobile
-              ? "(max-width: 1023px) calc(100vw - 5rem), 1px"
-              : "(min-width: 1024px) 520px, 1px"
+              ? "(max-width: 1023px) calc(115vw - 5.75rem), 1px"
+              : `(min-width: 1024px) ${zoomed ? "740px" : "643px"}, 1px`
           }
         />
-      ) : null}
+      ) : (
+        <ContourMap className="cx-spec-empty-contours" compact />
+      )}
       <span className="cx-frame-edge cx-frame-top" />
       <span className="cx-frame-edge cx-frame-right" />
       <span className="cx-frame-edge cx-frame-bottom" />
       <span className="cx-frame-edge cx-frame-left" />
-      <DimensionLine axis="width" value={brand.dimensions.width} />
-      <DimensionLine axis="height" value={brand.dimensions.height} />
-    </div>
+      {brand.dimensions ? (
+        <>
+          <DimensionLine axis="width" value={brand.dimensions.width} />
+          <DimensionLine axis="height" value={brand.dimensions.height} />
+        </>
+      ) : null}
+    </span>
   );
 }
 
 function SpecDetails({ brand }: { brand: Brand }) {
   return (
-    <dl className="cx-spec-details">
-      <div>
-        <dt>厚度</dt>
-        <dd>{brand.displayThickness}</dd>
-      </div>
+    <span className="cx-spec-details">
+      <span>
+        <span className="cx-spec-term">厚度</span>
+        <span className="cx-spec-description">{brand.displayThickness}</span>
+      </span>
       {brand.scope ? (
-        <div>
-          <dt>用途</dt>
-          <dd>{brand.scope}</dd>
-        </div>
+        <span>
+          <span className="cx-spec-term">用途</span>
+          <span className="cx-spec-description">{brand.scope}</span>
+        </span>
       ) : null}
-      <div>
-        <dt>特性</dt>
-        <dd>{brand.features}</dd>
-      </div>
-    </dl>
+      <span>
+        <span className="cx-spec-term">特性</span>
+        <span className="cx-spec-description">{brand.features}</span>
+      </span>
+    </span>
   );
 }
 
 function AccessibleSpecs({ brand }: { brand: Brand }) {
   return (
     <span className="cx-visually-hidden">
-      尺寸 {brand.dimensions.label}；厚度 {brand.displayThickness}；
+      尺寸 {brand.dimensions?.label ?? brand.spec}；厚度 {brand.displayThickness}；
       {brand.scope ? `用途 ${brand.scope}；` : ""}
       特性 {brand.features}。
       {brand.href !== "#" ? "（另開新視窗）" : ""}
@@ -101,25 +122,31 @@ function AccessibleSpecs({ brand }: { brand: Brand }) {
 
 function MobileSpecs({ brand }: { brand: Brand }) {
   return (
-    <div className="cx-brand-mobile-specs" aria-hidden="true">
+    <span className="cx-brand-mobile-specs" aria-hidden="true">
       <ProductVisual brand={brand} mobile />
       {brand.product ? (
-        <p className="cx-product-label">
+        <span className="cx-product-label">
           {brand.product.code}｜{brand.product.name}
-        </p>
+        </span>
       ) : null}
       <SpecDetails brand={brand} />
-    </div>
+    </span>
   );
 }
 
-function RowContents({ brand }: { brand: Brand }) {
+function RowContents({
+  brand,
+  mobile = true,
+}: {
+  brand: Brand;
+  mobile?: boolean;
+}) {
   return (
     <>
       <span className="cx-brand-number">{brand.number}</span>
       <BrandName brand={brand} />
       <span className="cx-brand-measurements" aria-hidden="true">
-        <span>{brand.dimensions.label}</span>
+        <span>{brand.dimensions?.label ?? brand.spec}</span>
         <span>{brand.displayThickness}</span>
       </span>
       {brand.href !== "#" ? (
@@ -130,16 +157,18 @@ function RowContents({ brand }: { brand: Brand }) {
         <span />
       )}
       <AccessibleSpecs brand={brand} />
-      <MobileSpecs brand={brand} />
+      {mobile ? <MobileSpecs brand={brand} /> : null}
     </>
   );
 }
 
 function BrandRow({
   brand,
+  active,
   onActivate,
 }: {
   brand: Brand;
+  active: boolean;
   onActivate: () => void;
 }) {
   if (brand.href !== "#") {
@@ -157,27 +186,34 @@ function BrandRow({
     );
   }
   return (
-    <button
-      className="cx-brand-row"
-      type="button"
-      onMouseEnter={onActivate}
-      onFocus={onActivate}
-      onClick={onActivate}
-    >
-      <RowContents brand={brand} />
-    </button>
+    <>
+      <button
+        className="cx-brand-row cx-brand-atlas-desktop"
+        type="button"
+        onMouseEnter={onActivate}
+        onFocus={onActivate}
+        onClick={onActivate}
+        aria-pressed={active}
+        aria-controls="cx-brand-spec-panel"
+      >
+        <RowContents brand={brand} mobile={false} />
+      </button>
+      <span className="cx-brand-row cx-brand-atlas-mobile">
+        <RowContents brand={brand} />
+      </span>
+    </>
   );
 }
 
 function SpecPanel({ brand }: { brand: Brand }) {
   return (
-    <div className="cx-spec-panel">
+    <div className="cx-spec-panel" id="cx-brand-spec-panel">
       <div aria-hidden="true">
         <ProductVisual brand={brand} />
         {brand.product ? (
-          <p className="cx-product-label">
+          <span className="cx-product-label">
             {brand.product.code}｜{brand.product.name}
-          </p>
+          </span>
         ) : null}
         <SpecDetails brand={brand} />
       </div>
@@ -187,6 +223,8 @@ function SpecPanel({ brand }: { brand: Brand }) {
 
 export default function BrandExplorer() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const activeBrand = conceptBrands[activeIndex] ?? conceptBrands[0];
+  if (!activeBrand) return null;
   return (
     <div className="cx-brand-explorer">
       <div className="cx-brand-list">
@@ -194,18 +232,16 @@ export default function BrandExplorer() {
           <BrandRow
             key={brand.name}
             brand={brand}
+            active={index === activeIndex}
             onActivate={() => setActiveIndex(index)}
           />
         ))}
       </div>
       <div className="cx-brand-stage">
         <p className="cx-spec-brand" aria-live="polite">
-          {conceptBrands[activeIndex].name}
+          {activeBrand.name}
         </p>
-        <SpecPanel
-          brand={conceptBrands[activeIndex]}
-          key={conceptBrands[activeIndex].name}
-        />
+        <SpecPanel brand={activeBrand} key={activeBrand.name} />
       </div>
     </div>
   );

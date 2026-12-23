@@ -93,6 +93,7 @@ export function setupHeaderState(root: HTMLElement) {
       ScrollTrigger.removeEventListener("refresh", schedule);
       if (frame !== null) {
         window.cancelAnimationFrame(frame);
+        frame = null;
       }
       header.classList.remove("cx-scrolled", "cx-on-dark");
     },

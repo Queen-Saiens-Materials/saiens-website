@@ -1,6 +1,5 @@
-import Image from "next/image";
-
 import type { ConceptImage } from "./content";
+import FocusedImage from "./FocusedImage";
 
 interface MediaFigureProps {
   image: ConceptImage;
@@ -15,15 +14,7 @@ export default function MediaFigure({
 }: MediaFigureProps) {
   return (
     <figure className={`cx-media-figure ${className}`}>
-      <div className="cx-media-box">
-        <Image
-          src={image.src}
-          alt={image.alt}
-          fill
-          sizes={sizes}
-          style={{ objectPosition: image.position }}
-        />
-      </div>
+      <FocusedImage image={image} sizes={sizes} />
       {image.caption ? <figcaption>{image.caption}</figcaption> : null}
     </figure>
   );

@@ -4,6 +4,8 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+import { createMotionContext } from "@/lib/concept/gsapContext";
+
 import { setupClosing } from "./motion/closing";
 import { setupHeaderState } from "./motion/header";
 import { animateHeroEntrance, setupHeroPin } from "./motion/hero";
@@ -27,8 +29,6 @@ function resetMotionState(root: HTMLElement) {
 function restoreStaticVideo(root: HTMLElement) {
   const video = root.querySelector<HTMLVideoElement>("[data-cx-hero-video]");
   if (!video) return;
-  video.controls = true;
-  video.removeAttribute("aria-hidden");
   video.classList.remove("cx-hero-video-managed");
 }
 
@@ -36,12 +36,15 @@ function addDesktopMotion(root: HTMLElement, scheduleHeader: () => void) {
   root.classList.add("cx-motion-desktop");
   setupHeroPin(root, scheduleHeader);
   setupMission();
-  setupStory();
+  const teardownStory = setupStory();
   setupMaskReveals(".cx-spaces .cx-reveal-mask");
   setupProofContours();
   setupMaskReveals(".cx-news .cx-reveal-mask", false);
   setupClosing(true);
-  return () => root.classList.remove("cx-motion-desktop");
+  return () => {
+    teardownStory();
+    root.classList.remove("cx-motion-desktop");
+  };
 }
 
 function addMobileMotion(root: HTMLElement) {
@@ -55,36 +58,52 @@ function addMobileMotion(root: HTMLElement) {
   return () => root.classList.remove("cx-motion-mobile");
 }
 
-function fallbackToStatic(
+function createStaticFallback(
   root: HTMLElement,
   motionContext: gsap.Context,
-  media: gsap.MatchMedia,
-  error: unknown
+  media: gsap.MatchMedia
 ) {
-  motionContext.revert();
-  media.revert();
-  resetMotionState(root);
-  restoreStaticVideo(root);
-  root.dataset.cxMotionFailed = "true";
-  console.error(
-    "Concept motion initialization failed; using static layout.",
-    error
-  );
+  let didFallback = false;
+  let isDisposed = false;
+  let refreshFrame: number | null = null;
+  return {
+    run(error: unknown) {
+      if (didFallback || isDisposed) return;
+      didFallback = true;
+      motionContext.revert();
+      media.revert();
+      resetMotionState(root);
+      restoreStaticVideo(root);
+      refreshFrame = window.requestAnimationFrame(() => {
+        refreshFrame = null;
+        window.dispatchEvent(new Event("scroll"));
+      });
+      root.dataset.cxMotionFailed = "true";
+      console.error(
+        "Concept motion initialization failed; using static layout.",
+        error
+      );
+    },
+    dispose() {
+      isDisposed = true;
+      if (refreshFrame === null) return;
+      window.cancelAnimationFrame(refreshFrame);
+      refreshFrame = null;
+    },
+  };
 }
 
 function registerBreakpoints(
   root: HTMLElement,
-  motionContext: gsap.Context,
   media: gsap.MatchMedia,
-  scheduleHeader: () => void
+  scheduleHeader: () => void,
+  fallbackToStatic: (error: unknown) => void
 ) {
   let failed = false;
   const fail = (error: unknown) => {
     if (failed) return;
     failed = true;
-    window.queueMicrotask(() =>
-      fallbackToStatic(root, motionContext, media, error)
-    );
+    window.queueMicrotask(() => fallbackToStatic(error));
   };
   media.add(
     "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
@@ -112,13 +131,14 @@ function initializeMotion(
   root: HTMLElement,
   motionContext: gsap.Context,
   media: gsap.MatchMedia,
-  scheduleHeader: () => void
+  scheduleHeader: () => void,
+  fallbackToStatic: (error: unknown) => void
 ) {
   let active = true;
   const refresh = () => ScrollTrigger.refresh();
   root.classList.add("cx-motion-ready");
   motionContext.add(() => {
-    registerBreakpoints(root, motionContext, media, scheduleHeader);
+    registerBreakpoints(root, media, scheduleHeader, fallbackToStatic);
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       animateHeroEntrance();
     }
@@ -138,10 +158,12 @@ export default function ConceptMotion() {
   useGSAP(() => {
     const root = document.querySelector<HTMLElement>(".cx");
     if (!root) return;
-    const motionContext = gsap.context(undefined, root);
+    const motionContext = createMotionContext(root);
     const media = gsap.matchMedia();
+    const staticFallback = createStaticFallback(root, motionContext, media);
     const headerController = setupHeaderState(root);
     let teardown: () => void = () => undefined;
+    let didCleanup = false;
 
     try {
       delete root.dataset.cxMotionFailed;
@@ -149,16 +171,20 @@ export default function ConceptMotion() {
         root,
         motionContext,
         media,
-        headerController.schedule
+        headerController.schedule,
+        staticFallback.run
       );
     } catch (error) {
       teardown();
-      fallbackToStatic(root, motionContext, media, error);
+      staticFallback.run(error);
     }
 
     return () => {
+      if (didCleanup) return;
+      didCleanup = true;
       teardown();
       headerController.teardown();
+      staticFallback.dispose();
       media.revert();
       motionContext.revert();
       resetMotionState(root);

@@ -4,7 +4,7 @@ export function setupMaskReveals(selector: string, parallax = true) {
   gsap.utils
     .toArray<HTMLElement>(selector)
     .forEach((figure, index) => {
-      const image = figure.querySelector("img");
+      const motionLayer = figure.querySelector(".cx-image-motion-layer");
       gsap.fromTo(
         figure,
         {
@@ -17,10 +17,10 @@ export function setupMaskReveals(selector: string, parallax = true) {
           scrollTrigger: { trigger: figure, start: "top 88%", once: true },
         }
       );
-      if (!image || !parallax) return;
+      if (!motionLayer || !parallax) return;
       gsap.fromTo(
-        image,
-        { scale: 1.12, yPercent: 3 },
+        motionLayer,
+        { scale: 1.08, yPercent: 3 },
         {
           scale: 1.08,
           yPercent: -3,

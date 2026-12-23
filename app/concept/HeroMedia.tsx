@@ -62,8 +62,6 @@ function useHeroAutoplay(videoRef: RefObject<HTMLVideoElement | null>) {
     if (!document.querySelector(".cx-motion-ready")) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let heroVisible = false;
-    video.controls = false;
-    video.setAttribute("aria-hidden", "true");
     video.classList.add("cx-hero-video-managed");
     const updateReducedMotion = (event: MediaQueryListEvent) => {
       if (event.matches) {
@@ -92,8 +90,6 @@ function useHeroAutoplay(videoRef: RefObject<HTMLVideoElement | null>) {
     return () => {
       observer.disconnect();
       reduced.removeEventListener("change", updateReducedMotion);
-      video.controls = true;
-      video.removeAttribute("aria-hidden");
       video.classList.remove("cx-hero-video-managed");
     };
   }, []);
@@ -112,7 +108,7 @@ function HeroVideo({
       muted
       playsInline
       loop
-      controls
+      aria-hidden="true"
       preload="metadata"
       onPlaying={(event) => {
         event.currentTarget.classList.add("cx-hero-video-playing");
@@ -123,7 +119,9 @@ function HeroVideo({
         }
       }}
     >
-      <source src={heroMedia.videoSrc} type="video/mp4" />
+      {heroMedia.videoSrc ? (
+        <source src={heroMedia.videoSrc} type="video/mp4" />
+      ) : null}
     </video>
   );
 }
@@ -143,6 +141,21 @@ export default function HeroMedia() {
         preload
       />
       <HeroVideo videoRef={videoRef} />
+      <noscript>
+        <video
+          className="cx-hero-video cx-hero-video-noscript"
+          controls
+          muted
+          playsInline
+          loop
+          preload="metadata"
+          poster={heroMedia.posterSrc}
+        >
+          {heroMedia.videoSrc ? (
+            <source src={heroMedia.videoSrc} type="video/mp4" />
+          ) : null}
+        </video>
+      </noscript>
     </div>
   );
 }

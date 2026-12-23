@@ -4,7 +4,11 @@ import Link from "next/link";
 export default function ConceptHeader() {
   return (
     <header className="cx-site-header" data-cx-header>
-      <Link href="/" className="cx-logo-link" aria-label="Saiens 山恩首頁">
+      <Link prefetch={false}
+        href="/"
+        className="cx-logo-link"
+        aria-label="Saiens 山恩首頁"
+      >
         <Image
           className="cx-logo cx-logo-dark"
           src="/images/26e0957c-b1be-47b8-a31a-275504f344dd/logo+black.png"
@@ -33,8 +37,8 @@ export default function ConceptHeader() {
         <a className="cx-nav-optional" href="#news">
           文章
         </a>
-        <Link href="/visit-us">展間</Link>
-        <Link className="cx-nav-back" href="/">
+        <Link href="/visit-us" prefetch={false}>展間</Link>
+        <Link href="/" prefetch={false}>
           返回官網
         </Link>
       </nav>

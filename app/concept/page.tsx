@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Noto_Serif_TC } from "next/font/google";
+import Link from "next/link";
 
+import { prepareConceptPosts } from "@/lib/concept/contentModel";
 import { getPosts } from "@/lib/posts";
 
 import ConceptMotion from "./ConceptMotion";
@@ -39,7 +40,9 @@ export const metadata: Metadata = {
 };
 
 export default function ConceptPage() {
-  const posts = getPosts("tw").slice(0, 3);
+  const preparedPosts = prepareConceptPosts(getPosts("tw"));
+  preparedPosts.warnings.forEach((warning) => console.warn(warning));
+  const posts = preparedPosts.posts.slice(0, 3);
   return (
     <div className={`cx ${cxSerif.variable}`}>
       <ConceptHeader />
@@ -55,7 +58,7 @@ export default function ConceptPage() {
       </main>
       <footer className="cx-footer">
         <span>© {new Date().getFullYear()} Saiens 山恩</span>
-        <Link href="/">返回官網</Link>
+        <Link href="/" prefetch={false}>返回官網</Link>
       </footer>
       <ConceptMotion />
     </div>

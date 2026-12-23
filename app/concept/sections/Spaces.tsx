@@ -7,7 +7,7 @@ const SPACE_SIZES = [
   "(max-width: 1023px) 100vw, (max-width: 1360px) 62vw, 800px",
   "(max-width: 1023px) 100vw, (max-width: 1360px) 30vw, 384px",
   "(max-width: 1023px) 100vw, (max-width: 1360px) 62vw, 800px",
-  "(max-width: 1023px) 100vw, (max-width: 1360px) 30vw, 384px",
+  "(max-width: 1023px) 100vw, (max-width: 1360px) 38vw, 488px",
   "(max-width: 1023px) 100vw, (max-width: 1360px) 38vw, 488px",
 ] as const;
 
@@ -37,7 +37,7 @@ export default function SpacesSection() {
         ))}
       </div>
       <div className="cx-container cx-spaces-link">
-        <Link className="cx-text-link" href="/visit-us">
+        <Link className="cx-text-link" href="/visit-us" prefetch={false}>
           預約參觀展間 ›
         </Link>
       </div>

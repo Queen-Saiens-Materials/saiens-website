@@ -1,49 +1,77 @@
-import Image from "next/image";
 import Link from "next/link";
 
-import type { BlogPost } from "@/lib/posts";
-import { formatConceptPostDate } from "@/lib/concept/postDate";
+import type { ConceptPost } from "@/lib/concept/contentModel";
+import { getConceptPostDate } from "@/lib/concept/postDate";
 
-import { newsContent } from "../content";
+import FocusedImage from "../FocusedImage";
+import { newsContent, newsImageCrop } from "../content";
 
 const MAIN_IMAGE_SIZES =
-  "(max-width: 1023px) 100vw, (max-width: 1200px) 52vw, 620px";
+  "(max-width: 1023px) 100vw, (max-width: 1200px) 50vw, 600px";
 const SMALL_IMAGE_SIZES =
-  "(max-width: 1023px) 100vw, (max-width: 1200px) 18vw, 200px";
+  "(max-width: 1023px) 50vw, (max-width: 1200px) 25vw, 300px";
 
-function NewsImage({ post, main }: { post: BlogPost; main: boolean }) {
+function NewsImage({ post, main }: { post: ConceptPost; main: boolean }) {
+  if (!post.thumbnail) {
+    return <span className="cx-news-media cx-news-image-fallback" />;
+  }
   return (
-    <span className="cx-news-media cx-reveal-mask" aria-hidden="true">
-      {post.thumbnail ? (
-        <Image
-          src={post.thumbnail}
-          alt=""
-          fill
-          sizes={main ? MAIN_IMAGE_SIZES : SMALL_IMAGE_SIZES}
-        />
-      ) : (
-        <span className="cx-news-image-fallback" />
-      )}
-    </span>
+    <FocusedImage
+      image={{
+        src: post.thumbnail,
+        alt: "",
+        width: 1,
+        height: 1,
+        crop: newsImageCrop,
+      }}
+      decorative
+      crop={{
+        desktop: {
+          ...newsImageCrop.desktop,
+          aspect: main ? "4 / 3" : "4 / 5",
+        },
+        mobile: { ...newsImageCrop.desktop, aspect: "4 / 5" },
+      }}
+      className="cx-news-media cx-reveal-mask"
+      sizes={main ? MAIN_IMAGE_SIZES : SMALL_IMAGE_SIZES}
+    />
   );
 }
 
-function NewsCard({ post, main = false }: { post: BlogPost; main?: boolean }) {
+function NewsCard({
+  post,
+  main = false,
+}: {
+  post: ConceptPost;
+  main?: boolean;
+}) {
+  const displayDate = getConceptPostDate(post.date);
+  if (!displayDate.dateTime) {
+    console.warn(
+      `[concept] 文章「${post.slug}」的 date「${post.date}」格式無法解析，已顯示原文字`
+    );
+  }
   return (
-    <Link
+    <Link prefetch={false}
       className={`cx-news-card${main ? " cx-news-card-main" : ""}`}
       href={`/news/${post.slug}`}
     >
       <NewsImage post={post} main={main} />
       <div className="cx-news-card-copy">
-        <time dateTime={post.date}>{formatConceptPostDate(post.date)}</time>
+        <time
+          {...(displayDate.dateTime
+            ? { dateTime: displayDate.dateTime }
+            : {})}
+        >
+          {displayDate.label}
+        </time>
         <h3 className="cx-news-card-title">{post.title}</h3>
       </div>
     </Link>
   );
 }
 
-export default function NewsSection({ posts }: { posts: BlogPost[] }) {
+export default function NewsSection({ posts }: { posts: ConceptPost[] }) {
   if (posts.length === 0) return null;
   return (
     <section className="cx-news" id="news" aria-labelledby="cx-news-title">
@@ -64,7 +92,7 @@ export default function NewsSection({ posts }: { posts: BlogPost[] }) {
         </div>
       </div>
       <div className="cx-container cx-news-link">
-        <Link className="cx-text-link" href="/news">
+        <Link className="cx-text-link" href="/news" prefetch={false}>
           看全部文章 ›
         </Link>
       </div>

@@ -1,6 +1,6 @@
 import ContourMap from "../ContourMap";
 import HeroMedia, { HeroVideoToggle } from "../HeroMedia";
-import { conceptCopy } from "../content";
+import { conceptCopy, heroMedia } from "../content";
 
 function HeroCopy({ light = false }: { light?: boolean }) {
   return (
@@ -48,12 +48,12 @@ export default function HeroSection() {
             <HeroCopy light />
           </div>
         </div>
-      </div>
-      <div className="cx-hero-contour-layer" aria-hidden="true">
-        <ContourMap className="cx-hero-contours cx-hero-contours-dark" />
-        <div className="cx-hero-contour-clip" data-cx-hero-contour-clip>
+        <div className="cx-hero-contour-clip" aria-hidden="true">
           <ContourMap className="cx-hero-contours cx-hero-contours-light" />
         </div>
+      </div>
+      <div className="cx-hero-contour-layer" aria-hidden="true">
+        <ContourMap className="cx-hero-contours" />
       </div>
       <div className="cx-hero-frame" aria-hidden="true">
         <span className="cx-frame-edge cx-frame-top" />
@@ -61,7 +61,7 @@ export default function HeroSection() {
         <span className="cx-frame-edge cx-frame-bottom" />
         <span className="cx-frame-edge cx-frame-left" />
       </div>
-      <HeroVideoToggle />
+      {heroMedia.videoSrc ? <HeroVideoToggle /> : null}
       <div className="cx-scroll-cue cx-hero-small" aria-hidden="true">
         <span>Scroll</span>
         <i />

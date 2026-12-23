@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 
+import FocusedImage from "../FocusedImage";
 import { closingImage, conceptCopy } from "../content";
 
 export default function ClosingSection() {
@@ -10,15 +10,12 @@ export default function ClosingSection() {
       aria-labelledby="cx-closing-title"
       data-cx-closing
     >
-      <div className="cx-closing-image" data-cx-dark>
-        <Image
-          src={closingImage.src}
-          alt={closingImage.alt}
-          fill
-          sizes="(max-width: 1023px) 188vw, 100vw"
-          style={{ objectPosition: closingImage.position }}
-        />
-      </div>
+      <FocusedImage
+        image={closingImage}
+        className="cx-closing-image"
+        sizes="(max-width: 1023px) 190vw, 100vw"
+        dark
+      />
       <p className="cx-closing-caption">{closingImage.caption}</p>
       <div className="cx-closing-slab">
         <span className="cx-frame-edge cx-frame-top" />
@@ -32,10 +29,13 @@ export default function ClosingSection() {
             ))}
           </h2>
           <div className="cx-closing-actions">
-            <Link className="cx-button" href="/visit-us">
+            <Link className="cx-button" href="/visit-us" prefetch={false}>
               預約參觀展間
             </Link>
-            <Link className="cx-text-link" href="/guarantees-and-warranties">
+            <Link prefetch={false}
+              className="cx-text-link"
+              href="/guarantees-and-warranties"
+            >
               了解保固與保養 ›
             </Link>
           </div>

@@ -13,8 +13,8 @@ describe("parseSlabSpec", () => {
     }
   );
 
-  it("rejects malformed dimensions", () => {
-    expect(() => parseSlabSpec("320cm")).toThrow("Invalid slab spec");
+  it("returns null for malformed dimensions without throwing", () => {
+    expect(parseSlabSpec("320cm")).toBeNull();
   });
 
   it("keeps every number with its unit in thickness copy", () => {
