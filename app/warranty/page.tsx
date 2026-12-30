@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Reveal from "./register/Reveal";
-import TrackedLink from "./TrackedLink";
+import TrackedLink from "@/components/TrackedLink";
 import "./register/warranty.css";
 
 import { LINE_OA_URL, getLiffMineUrl, getLiffRegisterUrl } from "@/lib/warranty/liff";

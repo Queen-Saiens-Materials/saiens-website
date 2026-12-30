@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import Reveal from "./Reveal";
-import TrackedLink from "../TrackedLink";
+import TrackedLink from "@/components/TrackedLink";
 
 import { LINE_OA_URL, getLiffRegisterUrl } from "@/lib/warranty/liff";
 const HERO_IMAGE = "/images/1757040221622-KLLGGX2BVD9TC5ZIJ3JV/IMG_6957.JPG";

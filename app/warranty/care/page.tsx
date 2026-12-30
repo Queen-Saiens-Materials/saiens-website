@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Reveal from "../register/Reveal";
-import TrackedLink from "../TrackedLink";
+import TrackedLink from "@/components/TrackedLink";
 import "../register/warranty.css";
 
 import { PowderDiagram, SurfaceDiagram } from "./QuartzDiagram";

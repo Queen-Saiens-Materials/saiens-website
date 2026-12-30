@@ -10,6 +10,7 @@ import QualityAssurance from "@/components/home/QualityAssurance";
 import CleaningIntro from "@/components/home/CleaningIntro";
 import Maintenance from "@/components/home/Maintenance";
 import News from "@/components/home/News";
+import BookingVisit from "@/components/home/BookingVisit";
 import content from "@/content/pages/home-tw.json";
 
 const title = "Saiens 山恩｜石英石檯面・台北、台中、高雄展間";
@@ -36,6 +37,7 @@ export default function Home() {
       <CleaningIntro />
       <Maintenance />
       <News />
+      <BookingVisit />
     </main>
   );
 }

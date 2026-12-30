@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { LINE_URL, SHOWROOMS } from "@/config/site";
+import TrackedLink from "@/components/TrackedLink";
+import { BOOKING_BUTTON_CLASS, BOOKING_TEXT_LINK_CLASS } from "@/components/bookingStyles";
 import { socialMetadata } from "@/lib/seo/social";
 
 const title = "展間資訊｜台北、台中、高雄（預約制）｜Saiens 山恩";
@@ -24,20 +26,35 @@ const DISPLAY_ORDER = [1, 0, 2];
 export default function VisitUsPage() {
   return (
     <main className="flex flex-1 flex-col pb-8">
-      <p className="px-6 pt-12 text-center">
-        <a
-          href={LINE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={LINK_CLASS}
-        >
-          Customer service&nbsp;
-        </a>{" "}
-        /
-        <a href="mailto:service@saiens.tw" className={LINK_CLASS}>
-          Email us
-        </a>
-      </p>
+      <section aria-labelledby="visit-us-heading" className="px-6 pt-12 text-center">
+        <h1 id="visit-us-heading" className="font-(family-name:--font-jost) text-3xl font-semibold tracking-tight sm:text-4xl">
+          展間資訊
+        </h1>
+        <p className="mt-6 text-sm leading-relaxed text-(--black)">
+          三個展間皆採預約制，請先透過官方 LINE 與我們約定時間。
+        </p>
+        <div className="mx-auto mt-8 flex max-w-md flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center">
+          <TrackedLink
+            href={LINE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            event="booking_cta_click"
+            props={{ placement: "visit_us_hero", target: "line" }}
+            className={BOOKING_BUTTON_CLASS}
+          >
+            LINE 預約參觀<span className="sr-only">（另開新視窗）</span>
+          </TrackedLink>
+          <p className="flex items-center justify-center gap-1 text-sm">
+            <a href={LINE_URL} target="_blank" rel="noopener noreferrer" className={`${BOOKING_TEXT_LINK_CLASS} px-2`}>
+              Customer service<span className="sr-only">（另開新視窗）</span>
+            </a>
+            <span aria-hidden="true">/</span>
+            <a href="mailto:service@saiens.tw" className={`${BOOKING_TEXT_LINK_CLASS} px-2`}>
+              Email us
+            </a>
+          </p>
+        </div>
+      </section>
 
       <ShowroomSection />
     </main>
@@ -77,12 +94,12 @@ function ShowroomSection() {
               </div>
 
               <div className="mx-auto mt-8 flex w-full max-w-xs flex-col gap-4">
-                <h1 className="font-(family-name:--font-jost) text-4xl tracking-tight md:text-5xl">
+                <h2 className="font-(family-name:--font-jost) text-4xl tracking-tight md:text-5xl">
                   {showroom.city}
-                </h1>
-                <h4 className="font-(family-name:--font-jost) text-lg text-(--dark-accent)">
+                </h2>
+                <h3 className="font-(family-name:--font-jost) text-lg text-(--dark-accent)">
                   {showroom.label}
-                </h4>
+                </h3>
                 <pre className="whitespace-pre-wrap font-(family-name:--font-noto-tc) text-base leading-relaxed">
                   <code>
                     <a
@@ -102,6 +119,16 @@ function ShowroomSection() {
                 <pre className="whitespace-pre-wrap font-(family-name:--font-noto-tc) text-base leading-relaxed">
                   <code>{showroom.hours.join("\n")}</code>
                 </pre>
+                <TrackedLink
+                  href={LINE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  event="booking_cta_click"
+                  props={{ placement: "visit_us_showroom", target: "line" }}
+                  className={`${BOOKING_TEXT_LINK_CLASS} self-center text-(--white)`}
+                >
+                  LINE 預約<span className="sr-only">（另開新視窗）</span>
+                </TrackedLink>
               </div>
             </div>
           );
