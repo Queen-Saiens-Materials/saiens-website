@@ -1,5 +1,5 @@
-import { INTERNAL_NOTIFICATION_TO } from "@/lib/email/config";
-import { sendEmail } from "@/lib/email/resend";
+import { INTERNAL_NOTIFICATION_TO } from "../../../lib/email/config";
+import { sendEmail } from "../../../lib/email/resend";
 
 const MAX_BODY_BYTES = 10 * 1024;
 const MAX_FIELD_LENGTH = 1000;
@@ -114,6 +114,7 @@ export async function POST(request: Request) {
       status: result.status,
       error: result.error,
     });
+    return Response.json({ error: "email_failed" }, { status: 502 });
   }
 
   return Response.json({ status: "ok" });

@@ -1,6 +1,8 @@
 "use client";
 
 import { FormEvent, ReactNode, useState } from "react";
+import { submitContactForm } from "@/lib/contact/submit";
+import { SUPPORT_EMAIL } from "@/lib/contact/supportEmail";
 
 type ContactFormProps = {
   formId: string;
@@ -12,7 +14,6 @@ type ContactFormProps = {
 };
 
 const SUCCESS_MESSAGE = "已收到您的訊息，我們會盡快與您聯繫";
-const ERROR_MESSAGE = "送出時發生問題，請稍後再試。";
 
 export default function ContactForm({
   formId,
@@ -27,67 +28,11 @@ export default function ContactForm({
   );
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    const form = event.currentTarget;
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const payload: Record<string, string | string[]> = { form: formId };
-
-    formData.forEach((value, key) => {
-      if (typeof value !== "string") {
-        return;
-      }
-
-      const normalized = value.trim();
-      if (!normalized) {
-        return;
-      }
-
-      const current = payload[key];
-      if (Array.isArray(current)) {
-        current.push(normalized);
-      } else if (typeof current === "string") {
-        payload[key] = [current, normalized];
-      } else {
-        payload[key] = normalized;
-      }
-    });
-
-    if (!payload.email && fallbackEmail) {
-      payload.email = fallbackEmail;
-    }
-
-    if (!payload.name && typeof payload["full-name"] === "string") {
-      payload.name = payload["full-name"];
-    }
-
-    if (!payload.name && typeof payload.fullName === "string") {
-      payload.name = payload.fullName;
-    }
-
-    if (!payload.email && typeof payload.calendarEmail === "string") {
-      payload.email = payload.calendarEmail;
-    }
-
+    const formData = new FormData(form);
     setStatus("submitting");
-
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
-
-      if (!response.ok) {
-        setStatus("error");
-        return;
-      }
-
-      event.currentTarget.reset();
-      setStatus("success");
-    } catch {
-      setStatus("error");
-    }
+    setStatus(await submitContactForm({ form, formData, formId, fallbackEmail }));
   }
 
   return (
@@ -107,7 +52,11 @@ export default function ContactForm({
       ) : null}
       {status === "error" ? (
         <p role="alert" className="text-center text-sm text-red-300">
-          {ERROR_MESSAGE}
+          送出時發生問題，請稍後再試，或來信{" "}
+          <a href={`mailto:${SUPPORT_EMAIL}`} className="underline">
+            {SUPPORT_EMAIL}
+          </a>
+          。
         </p>
       ) : null}
     </form>
