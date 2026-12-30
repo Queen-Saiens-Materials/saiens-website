@@ -86,13 +86,14 @@ export default async function NewsArticlePage({ params }: PageProps) {
 
       <section aria-labelledby="article-visit-heading" className="border-t border-(--accent) pt-8">
         <h2 id="article-visit-heading" className="font-(family-name:--font-jost) text-xl font-medium tracking-tight">
-          看見實際的材料
+          到展間看實際的材料
         </h2>
         <p className="mt-4 text-sm leading-relaxed text-(--black)">
-          文章裡的材料都在展間。三個展間皆採預約制。
+          台北、台中、高雄三個展間皆採預約制。
         </p>
         <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
           <TrackedLink
+            internal
             href="/visit-us"
             event="booking_cta_click"
             props={{ placement: "article_end", target: "visit_us" }}
@@ -100,14 +101,12 @@ export default async function NewsArticlePage({ params }: PageProps) {
           >
             預約參觀展間
           </TrackedLink>
-          <TrackedLink
+          <Link
             href="/news"
-            event="booking_cta_click"
-            props={{ placement: "article_end", target: "news" }}
             className={`${BOOKING_TEXT_LINK_CLASS} w-full sm:w-fit`}
           >
             回到最新消息
-          </TrackedLink>
+          </Link>
         </div>
       </section>
     </main>

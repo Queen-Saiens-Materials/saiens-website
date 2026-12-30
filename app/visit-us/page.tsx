@@ -31,9 +31,10 @@ export default function VisitUsPage() {
           展間資訊
         </h1>
         <p className="mt-6 text-sm leading-relaxed text-(--black)">
-          三個展間皆採預約制，請先透過官方 LINE 與我們約定時間。
+          <span className="block sm:inline">三個展間皆採預約制，</span>
+          <span className="block sm:inline">請先透過官方 LINE 與我們約定時間。</span>
         </p>
-        <div className="mx-auto mt-8 flex max-w-md flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center">
+        <div className="mx-auto mt-8 flex max-w-md flex-col items-center gap-3">
           <TrackedLink
             href={LINE_URL}
             target="_blank"
@@ -44,14 +45,24 @@ export default function VisitUsPage() {
           >
             LINE 預約參觀<span className="sr-only">（另開新視窗）</span>
           </TrackedLink>
-          <p className="flex items-center justify-center gap-1 text-sm">
-            <a href={LINE_URL} target="_blank" rel="noopener noreferrer" className={`${BOOKING_TEXT_LINK_CLASS} px-2`}>
-              Customer service<span className="sr-only">（另開新視窗）</span>
-            </a>
-            <span aria-hidden="true">/</span>
-            <a href="mailto:service@saiens.tw" className={`${BOOKING_TEXT_LINK_CLASS} px-2`}>
-              Email us
-            </a>
+          <p className="flex flex-wrap items-center justify-center gap-1 text-sm">
+            <span>其他問題：</span>
+            <span className="inline-flex items-center whitespace-nowrap">
+              <TrackedLink
+                href={LINE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                event="contact_click"
+                props={{ placement: "visit_us_hero", target: "line" }}
+                className={`${BOOKING_TEXT_LINK_CLASS} px-2`}
+              >
+                Customer service<span className="sr-only">（另開新視窗）</span>
+              </TrackedLink>
+              <span aria-hidden="true">/</span>
+              <a href="mailto:service@saiens.tw" className={`${BOOKING_TEXT_LINK_CLASS} px-2`}>
+                Email us
+              </a>
+            </span>
           </p>
         </div>
       </section>
@@ -124,10 +135,10 @@ function ShowroomSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   event="booking_cta_click"
-                  props={{ placement: "visit_us_showroom", target: "line" }}
-                  className={`${BOOKING_TEXT_LINK_CLASS} self-center text-(--white)`}
+                  props={{ placement: `visit_us_showroom_${showroom.city.toLowerCase()}`, target: "line" }}
+                  className={`${BOOKING_TEXT_LINK_CLASS} self-center text-(--white) transition-colors hover:text-(--dark-accent)`}
                 >
-                  LINE 預約<span className="sr-only">（另開新視窗）</span>
+                  LINE 預約<span className="sr-only">（{showroom.label.split(" ")[0]}，另開新視窗）</span>
                 </TrackedLink>
               </div>
             </div>

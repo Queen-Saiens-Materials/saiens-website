@@ -14,6 +14,7 @@ export default function BookingVisit() {
         </p>
         <div className="mx-auto mt-8 flex max-w-md flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center">
           <TrackedLink
+            internal
             href="/visit-us"
             event="booking_cta_click"
             props={{ placement: "home", target: "visit_us" }}
