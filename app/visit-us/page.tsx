@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { LINE_URL, SHOWROOMS } from "@/config/site";
+import { socialMetadata } from "@/lib/seo/social";
+
+const title = "展間資訊｜台北、台中、高雄（預約制）｜Saiens 山恩";
+const description = "Saiens 山恩在台北市南港區、台中市南屯區與高雄市左營區設有展間，三處皆採預約制。可在本頁查看各展間的地址、開放時間與地圖連結，安排參觀。";
 
 export const metadata: Metadata = {
-  title: "Visit Us | Plan Your Visit Today — Saiens",
-  description:
-    "Visit Saiens locations in Taipei, Taichung, and Kaohsiung. Schedule your visit today for a personalized experience at our showrooms.",
+  title,
+  description,
+  ...socialMetadata({ title, description }),
 };
 
 const LINK_CLASS =

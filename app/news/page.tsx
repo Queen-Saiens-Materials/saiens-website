@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import { getPosts } from "@/lib/posts";
 import BlogCard from "@/components/BlogCard";
+import { socialMetadata } from "@/lib/seo/social";
 
 const REGION = "tw";
+const title = "最新消息 | Saiens";
+const description = "Saiens 最新消息、活動與產品報導。";
 
 export const metadata: Metadata = {
-  title: "最新消息 | Saiens",
-  description: "Saiens 最新消息、活動與產品報導。",
+  title,
+  description,
+  ...socialMetadata({ title, description }),
 };
 
 export default function NewsPage() {

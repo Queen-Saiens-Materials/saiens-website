@@ -2,11 +2,15 @@ import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 import { heroTagline, heroSubtitle, sections } from "./content";
 import RegisterProductForm from "./RegisterProductForm";
+import { socialMetadata } from "@/lib/seo/social";
+
+const title = "品質保證-為您帶來數十年如一日的美 | Saiens";
+const description = "Saiens 山恩依產品系列提供不同年限的材料保固，自施工完成日起算。本頁說明各系列的保固年限與範圍；使用期間請依原廠保養卡建議的方法定期清潔保養。";
 
 export const metadata: Metadata = {
-  title: "品質保證-為您帶來數十年如一日的美 | Saiens",
-  description:
-    "Discover Saiens' quality assurance policies and product warranties, ensuring lasting beauty and durability for decades. Trust our expert care and certified materials.",
+  title,
+  description,
+  ...socialMetadata({ title, description }),
 };
 
 export default function GuaranteesAndWarrantiesPage() {

@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getPost, getPosts } from "@/lib/posts";
 import ArticleBody from "@/components/ArticleBody";
+import { articleDescription } from "@/lib/seo/description";
+import { socialMetadata } from "@/lib/seo/social";
 
 const REGION = "tw";
 
@@ -38,9 +40,12 @@ export async function generateMetadata({
     return { title: "找不到文章 | Saiens" };
   }
 
+  const title = `${post.title} | Saiens`;
+  const description = articleDescription(post.title, post.excerpt, post.body ?? "");
   return {
-    title: `${post.title} | Saiens`,
-    description: post.excerpt,
+    title,
+    description,
+    ...socialMetadata({ title, description, image: post.thumbnail, type: "article", publishedTime: post.date }),
   };
 }
 
