@@ -31,6 +31,10 @@ const JP_SLUGS = getSlugsFromDir(
 );
 
 const nextConfig: NextConfig = {
+  outputFileTracingExcludes: {
+    "/news/\\[slug\\]": ["public/**/*"],
+    "/jp/news/\\[slug\\]": ["public/**/*"],
+  },
   async rewrites() {
     return {
       beforeFiles: [

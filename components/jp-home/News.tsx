@@ -31,6 +31,7 @@ function JpBlogCard({ post }: JpBlogCardProps): React.JSX.Element {
   return (
     <Link
       href={`/jp/news/${slug}`}
+      prefetch={false}
       className="group flex flex-col gap-4 text-inherit no-underline"
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-(--light-accent)">
@@ -39,7 +40,7 @@ function JpBlogCard({ post }: JpBlogCardProps): React.JSX.Element {
             src={thumbnail}
             alt={title}
             fill
-            loading="eager"
+            loading="lazy"
             sizes="(max-width: 768px) 100vw, 33vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />

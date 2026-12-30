@@ -18,13 +18,14 @@ function formatDate(dateString: string): string {
   });
 }
 
-export default function BlogCard({ post }: { post: BlogPost }) {
+export default function BlogCard({ post, eager = false }: { post: BlogPost; eager?: boolean }) {
   const { slug, title, date, excerpt, thumbnail, region } = post;
   const href = region === "jp" ? `/jp/news/${slug}` : `/news/${slug}`;
 
   return (
     <Link
       href={href}
+      prefetch={false}
       className="group flex flex-col gap-4 text-inherit no-underline"
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-(--light-accent)">
@@ -33,7 +34,7 @@ export default function BlogCard({ post }: { post: BlogPost }) {
             src={thumbnail}
             alt={title}
             fill
-            loading="eager"
+            loading={eager ? "eager" : "lazy"}
             sizes="(max-width: 768px) 100vw, 33vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
