@@ -8,6 +8,8 @@ import { socialMetadata } from "@/lib/seo/social";
 
 const REGION = "jp";
 
+export const dynamicParams = false;
+
 interface PageParams {
   slug: string;
 }
