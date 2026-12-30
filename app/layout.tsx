@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Analytics } from "@vercel/analytics/next";
 import ChatwootWidget from "@/components/ChatwootWidget";
+import { DEFAULT_IMAGE, HOME_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo/social";
 import "./globals.css";
 
 const jost = Jost({
@@ -25,9 +26,22 @@ const notoSansTC = Noto_Sans_TC({
 });
 
 export const metadata: Metadata = {
-  title: "Saiens",
-  description:
-    "Discover premium, durable quartz surfaces for modern interiors. Backed by advanced R&D, precision manufacturing, and dedicated customer service, Saiens Group is trusted for long-lasting quality and contemporary design.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_NAME,
+  description: HOME_DESCRIPTION,
+  alternates: { canonical: "./" },
+  openGraph: {
+    siteName: SITE_NAME,
+    type: "website",
+    images: [{
+      url: DEFAULT_IMAGE,
+      width: 1920,
+      height: 1080,
+    }],
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({

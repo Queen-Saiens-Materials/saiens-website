@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getPosts } from "@/lib/posts";
-
-const BASE_URL = "https://saiens.tw";
+import { SITE_URL } from "@/lib/seo/social";
 
 const STATIC_ROUTES = [
   "/",
@@ -13,7 +12,8 @@ const STATIC_ROUTES = [
   "/visit-us-jp",
   "/guarantees-and-warranties",
   "/japan-guarantees-and-warranties",
-  "/maintenance-manual",
+  "/warranty",
+  "/warranty/care",
   "/japan-maintenance-manual",
   "/saiens-salon",
   "/group-events",
@@ -30,20 +30,20 @@ const STATIC_ROUTES = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticEntries = STATIC_ROUTES.map((route) => ({
-    url: `${BASE_URL}${route}`,
+    url: `${SITE_URL}${route}`,
     changeFrequency: "monthly" as const,
     priority: route === "/" ? 1 : 0.7,
   }));
 
   const postEntries = [
     ...getPosts("tw").map((post) => ({
-      url: `${BASE_URL}/news/${post.slug}`,
+      url: `${SITE_URL}/news/${post.slug}`,
       lastModified: post.date,
       changeFrequency: "yearly" as const,
       priority: 0.5,
     })),
     ...getPosts("jp").map((post) => ({
-      url: `${BASE_URL}/jp/news/${post.slug}`,
+      url: `${SITE_URL}/jp/news/${post.slug}`,
       lastModified: post.date,
       changeFrequency: "yearly" as const,
       priority: 0.5,
