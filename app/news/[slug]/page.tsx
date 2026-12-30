@@ -5,6 +5,8 @@ import { getPost, getPosts } from "@/lib/posts";
 import ArticleBody from "@/components/ArticleBody";
 import { articleDescription } from "@/lib/seo/description";
 import { socialMetadata } from "@/lib/seo/social";
+import TrackedLink from "@/components/TrackedLink";
+import { BOOKING_BUTTON_CLASS, BOOKING_TEXT_LINK_CLASS } from "@/components/bookingStyles";
 
 const REGION = "tw";
 
@@ -81,6 +83,32 @@ export default async function NewsArticlePage({ params }: PageProps) {
       </header>
 
       <ArticleBody markdown={post.body ?? ""} />
+
+      <section aria-labelledby="article-visit-heading" className="border-t border-(--accent) pt-8">
+        <h2 id="article-visit-heading" className="font-(family-name:--font-jost) text-xl font-medium tracking-tight">
+          到展間看實際的材料
+        </h2>
+        <p className="mt-4 text-sm leading-relaxed text-(--black)">
+          台北、台中、高雄三個展間皆採預約制。
+        </p>
+        <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+          <TrackedLink
+            internal
+            href="/visit-us"
+            event="booking_cta_click"
+            props={{ placement: "article_end", target: "visit_us" }}
+            className={`${BOOKING_BUTTON_CLASS} w-full sm:w-fit`}
+          >
+            預約參觀展間
+          </TrackedLink>
+          <Link
+            href="/news"
+            className={`${BOOKING_TEXT_LINK_CLASS} w-full sm:w-fit`}
+          >
+            回到最新消息
+          </Link>
+        </div>
+      </section>
     </main>
   );
 }
