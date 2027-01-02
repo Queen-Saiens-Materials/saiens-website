@@ -1,20 +1,18 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import ContactForm from "@/app/ContactForm";
+import EventClosedNotice from "@/components/EventClosedNotice";
 
 const TITLE = "Fluid Living Register Page";
 
 export const metadata: Metadata = {
   title: `${TITLE} — Saiens`,
   description: "流動的生活 Fluid Living — 遠雄建設 x Saiens 山恩 x Gili 集力門",
+  robots: { index: false, follow: true },
 };
-
-const OCCUPATION_OPTIONS = ["建設公司", "室內設計師", "廚具商", "個人業主", "其他"];
-const REGION_OPTIONS = ["北區", "中區", "南區"];
 
 // Layout matches the live page (www.saiens.group/fluid-living-registration):
 // a single full-bleed section with the blue -> grey -> warm gradient
-// background image, and all content (hero text + registration form)
+// background image, and all content (hero text + event notice)
 // left-aligned in one column over it.
 export default function FluidLivingRegistrationPage() {
   return (
@@ -34,99 +32,16 @@ export default function FluidLivingRegistrationPage() {
         <h1 className="font-(family-name:--font-jost) text-4xl tracking-tight md:text-6xl">
           FLUID LIVING
         </h1>
-        <h4 className="text-lg tracking-wide">流動的生活</h4>
+        <p className="text-lg tracking-wide">流動的生活</p>
         <p className="text-sm font-bold italic">
           Farglory Land 遠雄建設 x Saiens 山恩 x Gili 集力門
         </p>
 
-        <h2 className="mt-8 font-(family-name:--font-jost) text-2xl tracking-tight md:text-3xl">
-          Register Now
-        </h2>
-
-        <ContactForm
-          formId="fluid-living-registration"
-          className="flex w-full max-w-md flex-col gap-6"
-          buttonClassName="mt-2 w-fit bg-(--accent) px-8 py-3 text-sm text-(--black) transition hover:bg-(--white) disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          <div className="flex flex-col gap-2">
-            <label htmlFor="name" className="text-sm">
-              姓名 <span className="text-(--white)/60">(required)</span>
-            </label>
-            <input
-              id="name"
-              name="name"
-              type="text"
-              className="border border-(--white)/70 bg-transparent px-4 py-2 text-(--white) placeholder:text-(--white)/50 disabled:opacity-60"
-            />
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label htmlFor="occupation" className="text-sm">
-              職業 <span className="text-(--white)/60">(required)</span>
-            </label>
-            <select
-              id="occupation"
-              name="occupation"
-              defaultValue=""
-              className="border border-(--white)/70 bg-transparent px-4 py-2 text-(--white) disabled:opacity-60"
-            >
-              <option value="" disabled>
-                Select an option
-              </option>
-              {OCCUPATION_OPTIONS.map((option) => (
-                <option key={option} value={option} className="text-(--black)">
-                  {option}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label htmlFor="region" className="text-sm">
-              地區 <span className="text-(--white)/60">(required)</span>
-            </label>
-            <select
-              id="region"
-              name="region"
-              defaultValue=""
-              className="border border-(--white)/70 bg-transparent px-4 py-2 text-(--white) disabled:opacity-60"
-            >
-              <option value="" disabled>
-                Select an option
-              </option>
-              {REGION_OPTIONS.map((option) => (
-                <option key={option} value={option} className="text-(--black)">
-                  {option}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label htmlFor="phone" className="text-sm">
-              手機 <span className="text-(--white)/60">(required)</span>
-            </label>
-            <input
-              id="phone"
-              name="phone"
-              type="tel"
-              className="border border-(--white)/70 bg-transparent px-4 py-2 text-(--white) placeholder:text-(--white)/50 disabled:opacity-60"
-            />
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label htmlFor="email" className="text-sm">
-              E-mail <span className="text-(--white)/60">(required)</span>
-            </label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              className="border border-(--white)/70 bg-transparent px-4 py-2 text-(--white) placeholder:text-(--white)/50 disabled:opacity-60"
-            />
-          </div>
-
-        </ContactForm>
+        <EventClosedNotice
+          id="fluid-living-registration-closed"
+          align="left"
+          className="mt-8 max-w-md bg-(--black)/85 px-6 py-8"
+        />
       </div>
     </main>
   );

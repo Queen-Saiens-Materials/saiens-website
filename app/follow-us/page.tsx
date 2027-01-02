@@ -5,6 +5,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "追蹤我們 | Saiens",
   description: "追蹤我們，請你喝一杯 ☕",
+  robots: { index: false, follow: true },
 };
 
 interface FollowLink {

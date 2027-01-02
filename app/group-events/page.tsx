@@ -6,6 +6,7 @@ const TITLE = "Group Events";
 export const metadata: Metadata = {
   title: `${TITLE} — Saiens`,
   description: TITLE,
+  robots: { index: false, follow: true },
 };
 
 // Note: the original Squarespace page for this route was never customized

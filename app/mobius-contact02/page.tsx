@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import ContactForm from "@/app/ContactForm";
+import EventClosedNotice from "@/components/EventClosedNotice";
 
 const TITLE = "這是一場邀請制的VIP私人晚宴，山恩團隊將親自下廚招待各位。";
 
 export const metadata: Metadata = {
   title: `${TITLE} — Saiens`,
-  description: "遠雄 × 山恩｜好感之夜 — 探索再生材的更多可能，誠摯邀請您參與「好感之夜」。",
+  description:
+    "遠雄 × 山恩｜好感之夜 — 探索再生材的更多可能，誠摯邀請您參與「好感之夜」。",
+  robots: { index: false, follow: true },
 };
 
 const HIGHLIGHTS = [
@@ -14,23 +16,6 @@ const HIGHLIGHTS = [
   "透光石英石的運用，讓光線成為空間設計的一部分",
   "透過石英石熱彎工法，將堅硬材質轉化為柔和且流動的視覺表現",
   "COVE Living 家飾系列，延伸材料於日常生活中的應用與想像",
-];
-
-const MEAL_OPTIONS = ["葷食", "素食"];
-const SESSION_OPTIONS = [
-  "10:00-10:30",
-  "10:30-11:00",
-  "11:00-11:30",
-  "11:30-12:00",
-  "13:00-13:30",
-  "13:30-14:00",
-  "14:00-14:30",
-  "14:30-15:00",
-  "15:00-15:30",
-  "15:30-16:00",
-  "16:00-16:30",
-  "16:30-17:00",
-  "17:00-17:30",
 ];
 
 export default function MobiusContact02Page() {
@@ -53,14 +38,14 @@ export default function MobiusContact02Page() {
           <br />
           LIVING
         </h1>
-        <h4 className="text-lg tracking-wide text-(--accent)">流動的生活</h4>
-        <h3 className="mt-4 text-base md:text-lg">遠雄 × 山恩｜好感之夜</h3>
+        <p className="text-lg tracking-wide text-(--accent)">流動的生活</p>
+        <p className="mt-4 text-base md:text-lg">遠雄 × 山恩｜好感之夜</p>
       </section>
 
       <section className="flex flex-col items-center gap-3 px-6 py-16 text-center">
-        <h1 className="font-(family-name:--font-jost) text-4xl tracking-tight md:text-6xl">
+        <h2 className="font-(family-name:--font-jost) text-4xl tracking-tight md:text-6xl">
           YOU&rsquo;RE INVITED
-        </h1>
+        </h2>
         <p className="text-base md:text-lg">遠雄 × 山恩｜好感之夜</p>
         <p className="max-w-xl text-(--white)/80">
           探索再生材的更多可能，誠摯邀請您參與「好感之夜」。
@@ -70,9 +55,9 @@ export default function MobiusContact02Page() {
       </section>
 
       <section className="mx-auto flex w-full max-w-3xl flex-col gap-3 px-6 py-8 text-center">
-        <h3 className="font-(family-name:--font-jost) text-2xl tracking-tight md:text-3xl">
+        <h2 className="font-(family-name:--font-jost) text-2xl tracking-tight md:text-3xl">
           拆解未來生活的想像，從建築、結構到物件，展開一場以材料為核心的三維對話。
-        </h3>
+        </h2>
       </section>
 
       <section className="relative isolate overflow-hidden px-6 py-16">
@@ -93,7 +78,9 @@ export default function MobiusContact02Page() {
         </div>
 
         <div className="mx-auto flex w-full max-w-2xl flex-col gap-3">
-          <p className="text-center text-(--white)/80">在展場中，你可以看到：</p>
+          <p className="text-center text-(--white)/80">
+            在展場中，你可以看到：
+          </p>
           <ul className="mt-4 flex flex-col gap-3 text-center text-(--white)/85">
             {HIGHLIGHTS.map((item) => (
               <li key={item}>{item}</li>
@@ -116,127 +103,11 @@ export default function MobiusContact02Page() {
           遠雄 × 山恩｜好感之夜 2
         </h2>
 
-        <ContactForm
-          formId="mobius-contact02"
-          fallbackEmail="service@saiens.tw"
-          className="flex flex-col gap-6"
-          buttonClassName="mt-2 w-full bg-(--white)/80 px-8 py-3 text-sm uppercase tracking-wide text-(--black) transition hover:bg-(--white) disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          <div className="flex flex-col gap-2">
-            <label htmlFor="org-name" className="text-sm text-(--accent)">
-              公司／組織名稱 <span aria-hidden="true">*</span>
-            </label>
-            <input
-              id="org-name"
-              name="org-name"
-              type="text"
-              className="border border-(--accent) bg-transparent px-4 py-2 text-(--white) placeholder:text-(--white)/50 disabled:opacity-60"
-            />
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label htmlFor="name" className="text-sm text-(--accent)">
-              姓名 <span aria-hidden="true">*</span>
-            </label>
-            <input
-              id="name"
-              name="name"
-              type="text"
-              className="border border-(--accent) bg-transparent px-4 py-2 text-(--white) placeholder:text-(--white)/50 disabled:opacity-60"
-            />
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label htmlFor="phone" className="text-sm text-(--accent)">
-              聯絡電話 <span aria-hidden="true">*</span>
-            </label>
-            <input
-              id="phone"
-              name="phone"
-              type="tel"
-              className="border border-(--accent) bg-transparent px-4 py-2 text-(--white) placeholder:text-(--white)/50 disabled:opacity-60"
-            />
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label htmlFor="title" className="text-sm text-(--accent)">
-              職稱
-            </label>
-            <input
-              id="title"
-              name="title"
-              type="text"
-              className="border border-(--accent) bg-transparent px-4 py-2 text-(--white) placeholder:text-(--white)/50 disabled:opacity-60"
-            />
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label htmlFor="headcount" className="text-sm text-(--accent)">
-              人數 <span aria-hidden="true">*</span>
-            </label>
-            <input
-              id="headcount"
-              name="headcount"
-              type="text"
-              className="border border-(--accent) bg-transparent px-4 py-2 text-(--white) placeholder:text-(--white)/50 disabled:opacity-60"
-            />
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label htmlFor="companions" className="text-sm text-(--accent)">
-              同行夥伴姓名/公司/職稱
-            </label>
-            <input
-              id="companions"
-              name="companions"
-              type="text"
-              className="border border-(--accent) bg-transparent px-4 py-2 text-(--white) placeholder:text-(--white)/50 disabled:opacity-60"
-            />
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label htmlFor="meal" className="text-sm text-(--accent)">
-              葷食或素食
-            </label>
-            <select
-              id="meal"
-              name="meal"
-              defaultValue=""
-              className="border border-(--accent) bg-transparent px-4 py-2 text-(--white) disabled:opacity-60"
-            >
-              <option value="" disabled>
-                Select an option
-              </option>
-              {MEAL_OPTIONS.map((option) => (
-                <option key={option} value={option} className="text-(--black)">
-                  {option}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label htmlFor="session" className="text-sm text-(--accent)">
-              欲參加場次
-            </label>
-            <select
-              id="session"
-              name="session"
-              defaultValue=""
-              className="border border-(--accent) bg-transparent px-4 py-2 text-(--white) disabled:opacity-60"
-            >
-              <option value="" disabled>
-                Select an option
-              </option>
-              {SESSION_OPTIONS.map((option) => (
-                <option key={option} value={option} className="text-(--black)">
-                  {option}
-                </option>
-              ))}
-            </select>
-          </div>
-
-        </ContactForm>
+        <EventClosedNotice
+          id="mobius-contact02-closed"
+          align="center"
+          headingLevel={3}
+        />
       </section>
     </main>
   );
