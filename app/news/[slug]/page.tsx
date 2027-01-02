@@ -4,7 +4,12 @@ import type { Metadata } from "next";
 import { getPost, getPosts } from "@/lib/posts";
 import ArticleBody from "@/components/ArticleBody";
 import { articleDescription } from "@/lib/seo/description";
-import { socialMetadata } from "@/lib/seo/social";
+import { socialMetadata, SITE_NAME } from "@/lib/seo/social";
+import { localeAlternates } from "@/lib/seo/alternates";
+import { pairedArticlePaths } from "@/lib/seo/article-pairs";
+import { blogPostingJsonLd, organizationJsonLd, SITE_LOGO } from "@/lib/seo/jsonld";
+import { SOCIAL_LINKS } from "@/config/site";
+import JsonLd from "@/components/JsonLd";
 import TrackedLink from "@/components/TrackedLink";
 import { BOOKING_BUTTON_CLASS, BOOKING_TEXT_LINK_CLASS } from "@/components/bookingStyles";
 
@@ -41,14 +46,16 @@ export async function generateMetadata({
   const post = getPost(REGION, slug);
 
   if (!post) {
-    return { title: "找不到文章 | Saiens" };
+    notFound();
   }
 
   const title = `${post.title} | Saiens`;
   const description = articleDescription(post.title, post.excerpt, post.body ?? "");
+  const pairedPaths = pairedArticlePaths("tw", slug);
   return {
     title,
     description,
+    ...(pairedPaths ? { alternates: localeAlternates(pairedPaths, "zh-TW") } : {}),
     ...socialMetadata({ title, description, image: post.thumbnail, type: "article", publishedTime: post.date }),
   };
 }
@@ -63,6 +70,16 @@ export default async function NewsArticlePage({ params }: PageProps) {
 
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-6 py-16 md:py-24">
+      <JsonLd
+        data={blogPostingJsonLd({
+          title: post.title,
+          date: post.date,
+          thumbnail: post.thumbnail,
+          path: `/news/${slug}`,
+          language: "zh-TW",
+          organization: organizationJsonLd({ name: SITE_NAME, logo: SITE_LOGO, socialLinks: SOCIAL_LINKS }),
+        })}
+      />
       <Link
         href="/news"
         className="text-sm text-(--dark-accent) transition-colors hover:text-(--foreground)"
