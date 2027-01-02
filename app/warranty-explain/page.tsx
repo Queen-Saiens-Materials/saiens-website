@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <p className="font-(family-name:--font-jost) text-sm uppercase tracking-[0.18em] text-(--dark-accent)">
+    <p className="font-(family-name:--font-jost) text-sm uppercase tracking-[0.18em] text-(--dark-accent-strong)">
       {children}
     </p>
   );
@@ -19,7 +19,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 function SectionTitle({ no, children }: { no: string; children: React.ReactNode }) {
   return (
     <h2 className="border-t border-(--accent) pt-8 text-2xl tracking-tight">
-      <span className="mr-3 font-(family-name:--font-jost) text-base text-(--dark-accent)">{no}</span>
+      <span className="mr-3 font-(family-name:--font-jost) text-base text-(--dark-accent-strong)">{no}</span>
       {children}
     </h2>
   );
@@ -37,11 +37,11 @@ function SituationCard({
   return (
     <div className="flex flex-col gap-2 border border-(--accent) p-5">
       <p className="font-semibold">{situation}</p>
-      <p className="text-sm text-(--dark-accent)">
+      <p className="text-sm text-(--dark-accent-strong)">
         <span className="font-semibold">你會看到：</span>
         {see}
       </p>
-      <p className="text-sm text-(--dark-accent)">
+      <p className="text-sm text-(--dark-accent-strong)">
         <span className="font-semibold">你要做：</span>
         {action}
       </p>
@@ -57,7 +57,7 @@ export default function WarrantyExplainPage() {
         <div className="flex flex-col gap-3 border-b border-(--accent) pb-8">
           <Eyebrow>Saiens Internal — 客服・業務教育訓練</Eyebrow>
           <h1 className="text-3xl tracking-tight md:text-4xl">保固註冊操作說明</h1>
-          <p className="leading-relaxed text-(--dark-accent)">
+          <p className="leading-relaxed text-(--dark-accent-strong)">
             業主完成保固註冊，我們才真正跟「使用產品的人」建立了聯繫——之後的保固與售後服務才找得到人。
             這頁教你（客服與業務）在這個流程裡各自要做什麼。目標很簡單：
             <strong className="text-(--black)">每一個完工案件的業主，都完成註冊。</strong>
@@ -81,7 +81,7 @@ export default function WarrantyExplainPage() {
 CRM 變「已註冊」＋ 客服收到通知信 ＋ 業主被引導加入客服 LINE`}
             </pre>
           </div>
-          <p className="text-sm leading-relaxed text-(--dark-accent)">
+          <p className="text-sm leading-relaxed text-(--dark-accent-strong)">
             人要做的只有中間那一步：<strong className="text-(--black)">把連結傳出去</strong>。其他都是系統自動的。
           </p>
         </div>
@@ -104,14 +104,14 @@ CRM 變「已註冊」＋ 客服收到通知信 ＋ 業主被引導加入客服 
                 <strong>CRM 案件</strong>（quote.saiens.tw）：打開案件，右側訊息紀錄有一則「已產生保固註冊連結」，連結可以直接點、直接複製
               </li>
             </ol>
-            <p className="text-sm text-(--dark-accent)">
+            <p className="text-sm text-(--dark-accent-strong)">
               同時你的待辦清單會出現「保固連結已產生，請轉交設計師」提醒你這件事。傳出去之後，把待辦打勾完成。
             </p>
           </div>
 
           <div className="flex flex-col gap-2">
             <h3 className="font-semibold">傳給設計師的訊息範本（直接複製改案名）</h3>
-            <blockquote className="border-l-2 border-(--accent) py-1 pl-4 text-sm leading-relaxed text-(--dark-accent)">
+            <blockquote className="border-l-2 border-(--accent) py-1 pl-4 text-sm leading-relaxed text-(--dark-accent-strong)">
               「這是 ○○ 案的保固註冊連結，麻煩轉給業主填寫（您代填也可以，表單裡勾選『設計師代填』即可）。
               填完保固就正式生效，之後保固相關由 Saiens 直接服務業主，不用再麻煩您轉達。」
             </blockquote>
@@ -124,7 +124,7 @@ CRM 變「已註冊」＋ 客服收到通知信 ＋ 業主被引導加入客服 
               <strong>「產生保固連結」</strong>一次即可——
               <strong>連結網址不變、效期重新起算</strong>，之前傳給設計師的那條連結會直接復活，不用重傳。
             </p>
-            <p className="text-sm leading-relaxed text-(--dark-accent)">
+            <p className="text-sm leading-relaxed text-(--dark-accent-strong)">
               注意：<strong className="text-(--black)">保固年限不用選、也不要等年限</strong>
               ——年限之後會依完工日期由公司判定，跟註冊無關。看到年限欄位是空的，直接按按鈕就對了。
             </p>
@@ -207,33 +207,33 @@ CRM 變「已註冊」＋ 客服收到通知信 ＋ 業主被引導加入客服 
           <dl className="flex flex-col gap-4 text-sm leading-relaxed">
             <div>
               <dt className="font-semibold">Q：業主問「我的保固是幾年？」</dt>
-              <dd className="mt-1 text-(--dark-accent)">
+              <dd className="mt-1 text-(--dark-accent-strong)">
                 答：「保固年限會依完工資訊由公司確認後通知您。」年限與註冊是兩回事，
                 <strong className="text-(--black)">先完成註冊最重要</strong>。
               </dd>
             </div>
             <div>
               <dt className="font-semibold">Q：一個案件可以給兩個業主填嗎？</dt>
-              <dd className="mt-1 text-(--dark-accent)">
+              <dd className="mt-1 text-(--dark-accent-strong)">
                 目前一案一位主要聯絡人。第二位聯絡人的資料請客服在 CRM 訊息紀錄補註。
               </dd>
             </div>
             <div>
               <dt className="font-semibold">Q：設計師不願意轉給業主怎麼辦？</dt>
-              <dd className="mt-1 text-(--dark-accent)">
+              <dd className="mt-1 text-(--dark-accent-strong)">
                 請設計師代填即可（勾代填、留設計師姓名），一樣算完成註冊。重點是案件資料進到系統。
               </dd>
             </div>
             <div>
               <dt className="font-semibold">Q：舊的保固登記方式（填專案編號）還能用嗎？</dt>
-              <dd className="mt-1 text-(--dark-accent)">
+              <dd className="mt-1 text-(--dark-accent-strong)">
                 已停用。官網保固頁現在會引導客戶向設計師或業務索取專屬連結。
               </dd>
             </div>
           </dl>
         </div>
 
-        <div className="border-t border-(--accent) pt-6 text-sm text-(--dark-accent)">
+        <div className="border-t border-(--accent) pt-6 text-sm text-(--dark-accent-strong)">
           流程或系統問題請找 Michael（michael@saiens.us）。
         </div>
       </section>

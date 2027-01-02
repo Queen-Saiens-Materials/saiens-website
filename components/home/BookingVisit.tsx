@@ -26,7 +26,7 @@ export default function BookingVisit() {
             href={LINE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            event="booking_cta_click"
+            event="contact_click"
             props={{ placement: "home", target: "line" }}
             className={`${BOOKING_TEXT_LINK_CLASS} w-full sm:w-fit`}
           >

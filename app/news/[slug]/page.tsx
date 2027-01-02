@@ -82,7 +82,7 @@ export default async function NewsArticlePage({ params }: PageProps) {
       />
       <Link
         href="/news"
-        className="text-sm text-(--dark-accent) transition-colors hover:text-(--foreground)"
+        className="text-sm text-(--dark-accent-strong) transition-colors hover:text-(--foreground)"
       >
         ← 返回消息列表
       </Link>
@@ -90,7 +90,7 @@ export default async function NewsArticlePage({ params }: PageProps) {
       <header className="flex flex-col gap-3 border-b border-(--accent) pb-8">
         <time
           dateTime={post.date}
-          className="text-xs uppercase tracking-wide text-(--dark-accent)"
+          className="text-xs uppercase tracking-wide text-(--dark-accent-strong)"
         >
           {formatDate(post.date)}
         </time>

@@ -7,6 +7,7 @@
   --accent: #c8c3bc;
   --light-accent: #f5f5f5;
   --dark-accent: #879793;
+  --dark-accent-strong: #64736e;
 
   --background: var(--white);
   --foreground: var(--black);
@@ -24,7 +25,6 @@
   --color-dark-accent: var(--dark-accent);
   --font-sans: var(--font-body);
   --font-jost: var(--font-jost);
-  --font-poppins: var(--font-poppins);
   --font-noto-tc: var(--font-noto-tc);
 }
 

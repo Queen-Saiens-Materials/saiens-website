@@ -5,6 +5,7 @@ import JsonLd from "@/components/JsonLd";
 import { SOCIAL_LINKS } from "@/config/site";
 import { organizationJsonLd, webSiteJsonLd, SITE_LOGO } from "@/lib/seo/jsonld";
 import HeroBanner from "@/components/HeroBanner";
+import { existingMobileVideoSrc } from "@/lib/hero-video/server";
 import Hero from "@/components/home/Hero";
 import OneStopService from "@/components/home/OneStopService";
 import ProductShowcase from "@/components/home/ProductShowcase";
@@ -37,6 +38,7 @@ export default function Home() {
       />
       <HeroBanner
         videoSrc={content.heroBanner.videoSrc}
+        mobileVideoSrc={existingMobileVideoSrc(content.heroBanner.videoSrc)}
         posterSrc={content.heroBanner.posterSrc}
       />
       <Hero />

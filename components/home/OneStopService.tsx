@@ -9,7 +9,7 @@ export default function OneStopService() {
       <div className="mx-auto max-w-6xl">
         <h2 className="font-(family-name:--font-jost) text-center text-3xl font-semibold tracking-tight sm:text-4xl">
           {headingZh}
-          <span className="mt-2 block text-lg font-normal text-(--dark-accent)">
+          <span className="mt-2 block text-lg font-normal text-(--dark-accent-strong)">
             {headingEn}
           </span>
         </h2>
@@ -31,14 +31,14 @@ export default function OneStopService() {
               </div>
               <h3 className="font-(family-name:--font-jost) text-xl font-medium">
                 {service.titleZh}
-                <span className="block text-sm text-(--dark-accent)">
+                <span className="block text-sm text-(--dark-accent-strong)">
                   {service.titleEn}
                 </span>
               </h3>
               <p className="text-sm leading-relaxed text-(--black)/80">
                 {service.bodyZh}
               </p>
-              <p className="text-xs leading-relaxed text-(--dark-accent)">
+              <p className="text-xs leading-relaxed text-(--dark-accent-strong)">
                 {service.bodyEn}
               </p>
             </div>
