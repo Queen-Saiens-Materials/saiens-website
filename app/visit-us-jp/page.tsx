@@ -3,6 +3,8 @@ import { pairedPageAlternates } from "@/lib/seo/page-pairs";
 import Image from "next/image";
 import { LINE_URL, SHOWROOMS_JA as SHOWROOMS } from "@/config/site";
 import { socialMetadata } from "@/lib/seo/social";
+import TrackedLink from "@/components/TrackedLink";
+import { BOOKING_BUTTON_CLASS, BOOKING_TEXT_LINK_CLASS } from "@/components/bookingStyles";
 
 const title = "ショールーム案内｜台北・台中・高雄（予約制）｜Saiens 山恩";
 const description = "Saiens 山恩のショールームは台北市南港区、台中市南屯区、高雄市左営区にあり、いずれも予約制です。各ショールームの所在地、営業時間、地図をご確認のうえ、ご来場の予定をお立てください。";
@@ -26,20 +28,45 @@ const DISPLAY_ORDER = [1, 0, 2];
 export default function VisitUsJpPage() {
   return (
     <main lang="ja" className="flex flex-1 flex-col pb-8">
-      <p className="px-6 pt-12 text-center">
-        <a
-          href={LINE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={LINK_CLASS}
-        >
-          Customer service&nbsp;
-        </a>{" "}
-        /
-        <a href="mailto:service@saiens.tw" className={LINK_CLASS}>
-          Email us
-        </a>
-      </p>
+      <section aria-labelledby="visit-us-jp-heading" className="px-6 pt-12 text-center">
+        <h1 id="visit-us-jp-heading" className="font-(family-name:--font-jost) text-3xl font-semibold tracking-tight sm:text-4xl">
+          ショールームのご案内
+        </h1>
+        <p className="mt-6 text-sm leading-relaxed text-(--black)">
+          3つのショールームはすべて予約制です。公式LINEよりご予約ください。
+        </p>
+        <div className="mx-auto mt-8 flex max-w-md flex-col items-center gap-3">
+          <TrackedLink
+            href={LINE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            event="booking_cta_click"
+            props={{ placement: "visit_us_jp_hero", target: "line" }}
+            className={`${BOOKING_BUTTON_CLASS} w-full sm:w-fit`}
+          >
+            LINEで見学を予約する<span className="sr-only">（新しいウィンドウで開きます）</span>
+          </TrackedLink>
+          <p className="flex flex-wrap items-center justify-center gap-1 text-sm">
+            <span>その他のお問い合わせ：</span>
+            <span className="inline-flex items-center whitespace-nowrap">
+              <TrackedLink
+                href={LINE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                event="contact_click"
+                props={{ placement: "visit_us_jp_hero", target: "line" }}
+                className={`${BOOKING_TEXT_LINK_CLASS} px-2`}
+              >
+                Customer service<span className="sr-only">（新しいウィンドウで開きます）</span>
+              </TrackedLink>
+              <span aria-hidden="true">/</span>
+              <a href="mailto:service@saiens.tw" className={`${BOOKING_TEXT_LINK_CLASS} px-2`}>
+                Email us
+              </a>
+            </span>
+          </p>
+        </div>
+      </section>
 
       <ShowroomSection />
     </main>
@@ -48,7 +75,7 @@ export default function VisitUsJpPage() {
 
 function ShowroomSection() {
   return (
-    <section className="relative mt-10 overflow-hidden bg-(--black) py-20 text-(--white)">
+    <section aria-label="ショールーム所在地" className="relative mt-10 overflow-hidden bg-(--black) py-20 text-(--white)">
       <MarqueeBand />
 
       <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-center gap-20 px-6 md:flex-row md:items-start md:justify-center md:gap-6">
@@ -79,12 +106,12 @@ function ShowroomSection() {
               </div>
 
               <div className="mx-auto mt-8 flex w-full max-w-xs flex-col gap-4">
-                <h1 className="font-(family-name:--font-jost) text-4xl tracking-tight md:text-5xl">
+                <h2 className="font-(family-name:--font-jost) text-4xl tracking-tight md:text-5xl">
                   {showroom.city}
-                </h1>
-                <h4 className="font-(family-name:--font-jost) text-lg text-(--dark-accent)">
+                </h2>
+                <h3 className="font-(family-name:--font-jost) text-lg text-(--dark-accent)">
                   {showroom.label}
-                </h4>
+                </h3>
                 <p className="whitespace-pre-wrap font-(family-name:--font-noto-tc) text-base leading-relaxed">
                   <a
                     href={showroom.mapUrl}
@@ -102,6 +129,16 @@ function ShowroomSection() {
                     </span>
                   ))}
                 </p>
+                <TrackedLink
+                  href={LINE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  event="booking_cta_click"
+                  props={{ placement: `visit_us_jp_showroom_${showroom.city.toLowerCase()}`, target: "line" }}
+                  className={`${BOOKING_TEXT_LINK_CLASS} self-center text-(--white) transition-colors hover:text-(--dark-accent)`}
+                >
+                  LINEで予約<span className="sr-only">（{showroom.label}、新しいウィンドウで開きます）</span>
+                </TrackedLink>
               </div>
             </div>
           );

@@ -21,10 +21,10 @@ export default function UsaCertificationDetails() {
             <h4 className="font-(family-name:--font-jost) text-xl font-semibold">
               {greenguard.heading}
             </h4>
-            <p className="text-sm leading-relaxed text-(--dark-accent)">
+            <p className="text-sm leading-relaxed text-(--dark-accent-strong)">
               {greenguard.paragraphs[0]}
             </p>
-            <p className="text-sm leading-relaxed text-(--dark-accent)">
+            <p className="text-sm leading-relaxed text-(--dark-accent-strong)">
               {greenguard.paragraphs[1]}
             </p>
           </div>
@@ -44,13 +44,13 @@ export default function UsaCertificationDetails() {
             <h4 className="font-(family-name:--font-jost) text-xl font-semibold">
               {scs.heading}
             </h4>
-            <p className="text-sm leading-relaxed text-(--dark-accent)">
+            <p className="text-sm leading-relaxed text-(--dark-accent-strong)">
               {scs.paragraphs[0]}
             </p>
-            <p className="text-sm leading-relaxed text-(--dark-accent)">
+            <p className="text-sm leading-relaxed text-(--dark-accent-strong)">
               {scs.paragraphs[1]}
             </p>
-            <p className="text-sm leading-relaxed text-(--dark-accent)">
+            <p className="text-sm leading-relaxed text-(--dark-accent-strong)">
               {scs.paragraphs[2]}
             </p>
           </div>

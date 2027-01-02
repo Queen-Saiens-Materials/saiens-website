@@ -14,13 +14,13 @@ export default function Brands(): React.JSX.Element {
         <div className="flex flex-col gap-8">
           <h2 className="font-(family-name:--font-jost) text-3xl font-semibold tracking-tight sm:text-4xl">
             {headingJa}
-            <span className="mt-2 block text-lg font-normal text-(--dark-accent)">
+            <span className="mt-2 block text-lg font-normal text-(--dark-accent-strong)">
               {headingEn}
             </span>
           </h2>
           <Link
             href={ctaHref}
-            className="inline-block w-fit bg-(--black) px-6 py-3 text-sm uppercase tracking-wide text-(--white) transition-colors hover:bg-(--dark-accent)"
+            className="inline-block w-fit bg-(--black) px-6 py-3 text-sm uppercase tracking-wide text-(--white) transition-colors hover:bg-(--dark-accent-strong)"
           >
             {ctaLabel}
           </Link>
@@ -58,21 +58,21 @@ export default function Brands(): React.JSX.Element {
                 >
                   <div className="min-h-0 overflow-hidden">
                     <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 pb-6 text-sm text-(--black)/80">
-                      <dt className="text-(--dark-accent)">仕様｜</dt>
+                      <dt className="text-(--dark-accent-strong)">仕様｜</dt>
                       <dd>{brand.spec}</dd>
-                      <dt className="text-(--dark-accent)">厚さ｜</dt>
+                      <dt className="text-(--dark-accent-strong)">厚さ｜</dt>
                       <dd>{brand.thickness}</dd>
                       {brand.scope ? (
                         <>
-                          <dt className="text-(--dark-accent)">用途｜</dt>
+                          <dt className="text-(--dark-accent-strong)">用途｜</dt>
                           <dd>{brand.scope}</dd>
                         </>
                       ) : null}
-                      <dt className="text-(--dark-accent)">特徴｜</dt>
+                      <dt className="text-(--dark-accent-strong)">特徴｜</dt>
                       <dd>{brand.features}</dd>
                       {brand.href ? (
                         <>
-                          <dt className="text-(--dark-accent)">公式サイト｜</dt>
+                          <dt className="text-(--dark-accent-strong)">公式サイト｜</dt>
                           <dd>
                             <a
                               href={brand.href}

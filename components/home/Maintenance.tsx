@@ -9,7 +9,7 @@ export default function Maintenance() {
       <div className="mx-auto max-w-6xl">
         <h3 className="font-(family-name:--font-jost) max-w-2xl text-xl font-medium sm:text-2xl">
           {headingLine1}
-          <span className="block text-(--dark-accent)">{headingLine2}</span>
+          <span className="block text-(--dark-accent-strong)">{headingLine2}</span>
         </h3>
         <p className="mt-6 max-w-2xl text-sm leading-relaxed text-(--black)/80">
           {body}
@@ -17,7 +17,7 @@ export default function Maintenance() {
 
         <a
           href={ctaHref}
-          className="mt-8 inline-block w-fit bg-(--black) px-6 py-3 text-sm uppercase tracking-wide text-(--white) transition-colors hover:bg-(--dark-accent)"
+          className="mt-8 inline-block w-fit bg-(--black) px-6 py-3 text-sm uppercase tracking-wide text-(--white) transition-colors hover:bg-(--dark-accent-strong)"
         >
           {ctaLabel}
         </a>
