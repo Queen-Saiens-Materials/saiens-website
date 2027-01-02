@@ -12,6 +12,7 @@ import QualityGuarantee from "@/components/jp-home/QualityGuarantee";
 import Certifications from "@/components/jp-home/Certifications";
 import Cleaning from "@/components/jp-home/Cleaning";
 import News from "@/components/jp-home/News";
+import BookingVisitJp from "@/components/jp-home/BookingVisit";
 import content from "@/content/pages/home-jp.json";
 
 export const metadata: Metadata = {
@@ -40,6 +41,7 @@ export default async function JpHomePage(): Promise<React.JSX.Element> {
       <Certifications />
       <Cleaning />
       <News posts={posts} />
+      <BookingVisitJp />
     </main>
   );
 }

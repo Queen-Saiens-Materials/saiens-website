@@ -10,7 +10,7 @@ export default function QualityAssurance() {
       <div className="mx-auto max-w-6xl">
         <h2 className="font-(family-name:--font-jost) text-center text-3xl font-semibold tracking-tight sm:text-4xl">
           {headingZh}
-          <span className="mt-2 block text-lg font-normal text-(--dark-accent)">
+          <span className="mt-2 block text-lg font-normal text-(--dark-accent-strong)">
             {headingEn}
           </span>
         </h2>
@@ -22,7 +22,7 @@ export default function QualityAssurance() {
         <div className="mt-8 text-center">
           <a
             href={ctaHref}
-            className="inline-block bg-(--black) px-6 py-3 text-sm uppercase tracking-wide text-(--white) transition-colors hover:bg-(--dark-accent)"
+            className="inline-block bg-(--black) px-6 py-3 text-sm uppercase tracking-wide text-(--white) transition-colors hover:bg-(--dark-accent-strong)"
           >
             {ctaLabel}
           </a>

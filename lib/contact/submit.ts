@@ -51,7 +51,7 @@ export async function submitContactForm({
   formId,
   fallbackEmail,
   send = fetch,
-}: SubmitInput): Promise<"success" | "error"> {
+}: SubmitInput): Promise<"success" | "error" | "rate_limited"> {
   const payload = buildContactPayload(formData, formId, fallbackEmail);
 
   try {
@@ -61,6 +61,7 @@ export async function submitContactForm({
       body: JSON.stringify(payload),
     });
 
+    if (response.status === 429) return "rate_limited";
     if (!response.ok) return "error";
 
     form.reset();

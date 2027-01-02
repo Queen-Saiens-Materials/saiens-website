@@ -1,11 +1,15 @@
 // piko Japan LP (public/project-piko) 合作フォーム受信端。
 // Supabase (qsm-system) の piko_leads に insert する。RLS は anon insert-only。
 // 環境変数: PIKO_SUPABASE_URL / PIKO_SUPABASE_KEY (publishable key)
+import { rateLimitResponse } from "../../../lib/rate-limit";
 
 const ROLES = new Set(["architect", "media", "creator", "other"]);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MAX_BODY_BYTES = 32 * 1024;
 
 export async function POST(request: Request) {
+  const limited = rateLimitResponse(request.headers);
+  if (limited) return limited;
   const url = process.env.PIKO_SUPABASE_URL;
   const key = process.env.PIKO_SUPABASE_KEY;
   if (!url || !key) {
@@ -14,13 +18,17 @@ export async function POST(request: Request) {
 
   let form: URLSearchParams;
   try {
-    form = new URLSearchParams(await request.text());
+    const bodyText = await request.text();
+    if (new TextEncoder().encode(bodyText).byteLength > MAX_BODY_BYTES) {
+      return Response.json({ ok: false, error: "payload_too_large" }, { status: 400 });
+    }
+    form = new URLSearchParams(bodyText);
   } catch {
     return Response.json({ ok: false, error: "bad request" }, { status: 400 });
   }
 
   // honeypot：機械投稿は成功を装って捨てる
-  if (form.get("website")) {
+  if (form.get("ref_code")) {
     return Response.json({ ok: true });
   }
 
