@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import ContactForm from "@/app/ContactForm";
+import EventClosedNotice from "@/components/EventClosedNotice";
+import { LINE_URL } from "@/config/site";
 
 const TITLE =
   "拆解未來生活的想像，從建築、結構到物件，展開一場以材料為核心的三維對話。";
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
   title: `${TITLE} — Saiens`,
   description:
     "在《好感之夜》中，我們以「讓建築・真正開始循環」為主軸，從材料革新、空間應用到永續工藝，重新串連人、建築與環境的關係。",
+  robots: { index: false, follow: true },
 };
 
 const PARTNERS = [
@@ -42,9 +44,6 @@ const PARTNERS = [
   },
 ];
 
-const MEAL_OPTIONS = ["葷食", "素食"];
-const INVITED_BY_OPTIONS = ["山恩實業", "遠雄建設", "集力門 X 喬城五金", "虹牌油漆"];
-
 export default function Mobius2Page() {
   return (
     <main className="flex flex-1 flex-col bg-(--black) text-(--white)">
@@ -74,10 +73,10 @@ export default function Mobius2Page() {
             <br />
             LIVING
           </h1>
-          <h4 className="text-lg tracking-wide text-(--accent)">流動的生活</h4>
-          <h3 className="mt-4 text-base md:text-lg">
+          <p className="text-lg tracking-wide text-(--accent)">流動的生活</p>
+          <p className="mt-4 text-base md:text-lg">
             遠雄 × 山恩 × 虹牌 × Gili ｜好感之夜
-          </h3>
+          </p>
         </div>
 
         <div className="relative mx-auto flex w-full max-w-3xl flex-col gap-6 px-6 py-16 text-center">
@@ -105,21 +104,21 @@ export default function Mobius2Page() {
         </div>
 
         <div className="relative flex flex-col items-center gap-3 px-6 py-16 text-center">
-          <h1 className="font-(family-name:--font-jost) border-b border-(--accent) pb-4 text-4xl tracking-tight md:text-6xl">
+          <h2 className="font-(family-name:--font-jost) border-b border-(--accent) pb-4 text-4xl tracking-tight md:text-6xl">
             YOU&rsquo;RE INVITED
-          </h1>
-          <h3 className="text-base md:text-lg">
+          </h2>
+          <p className="text-base md:text-lg">
             遠雄 × 山恩 × 虹牌 × Gili ｜好感之夜
-          </h3>
+          </p>
           <p className="max-w-xl text-(--white)/80">
             探索再生材的更多可能，誠摯邀請您參與「好感之夜」。
           </p>
         </div>
 
         <div className="relative mx-auto flex w-full max-w-3xl flex-col gap-3 px-6 py-8 text-center">
-          <h3 className="font-(family-name:--font-jost) text-2xl tracking-tight md:text-3xl">
+          <h2 className="font-(family-name:--font-jost) text-2xl tracking-tight md:text-3xl">
             拆解未來生活的想像，從建築、結構到物件，展開一場以材料為核心的三維對話。
-          </h3>
+          </h2>
         </div>
 
         <div className="relative mx-auto flex w-full max-w-3xl flex-col gap-2 px-6 py-8 text-center">
@@ -142,131 +141,11 @@ export default function Mobius2Page() {
         </div>
 
         <div className="relative mx-auto flex w-full max-w-xl flex-col gap-8 px-6 py-16">
-          <h2 className="text-center font-(family-name:--font-jost) text-2xl tracking-tight md:text-3xl">
-            填寫表單預約好感之夜席次
-          </h2>
-
-          <ContactForm
-            formId="mobius-2"
-            fallbackEmail="service@saiens.tw"
-            className="flex flex-col gap-6"
-            buttonClassName="w-full bg-(--white)/80 px-8 py-3 text-sm uppercase tracking-wide text-(--black) transition hover:bg-(--white) disabled:cursor-not-allowed disabled:opacity-60"
-          >
-          <div className="flex flex-col gap-2">
-            <label htmlFor="rsvp-org" className="text-sm text-(--accent)">
-              公司／組織名稱 <span aria-hidden="true">*</span>
-            </label>
-            <input
-              id="rsvp-org"
-              name="organization"
-              type="text"
-              className="border border-(--accent) bg-transparent px-4 py-2 text-(--white) placeholder:text-(--white)/50 disabled:opacity-60"
-            />
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label htmlFor="rsvp-name" className="text-sm text-(--accent)">
-              姓名 <span aria-hidden="true">*</span>
-            </label>
-            <input
-              id="rsvp-name"
-              name="name"
-              type="text"
-              className="border border-(--accent) bg-transparent px-4 py-2 text-(--white) placeholder:text-(--white)/50 disabled:opacity-60"
-            />
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label htmlFor="rsvp-phone" className="text-sm text-(--accent)">
-              聯絡電話 <span aria-hidden="true">*</span>
-            </label>
-            <input
-              id="rsvp-phone"
-              name="phone"
-              type="tel"
-              className="border border-(--accent) bg-transparent px-4 py-2 text-(--white) placeholder:text-(--white)/50 disabled:opacity-60"
-            />
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label htmlFor="rsvp-title" className="text-sm text-(--accent)">
-              職稱 <span aria-hidden="true">*</span>
-            </label>
-            <input
-              id="rsvp-title"
-              name="job-title"
-              type="text"
-              className="border border-(--accent) bg-transparent px-4 py-2 text-(--white) placeholder:text-(--white)/50 disabled:opacity-60"
-            />
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label htmlFor="rsvp-count" className="text-sm text-(--accent)">
-              人數
-            </label>
-            <input
-              id="rsvp-count"
-              name="attendee-count"
-              type="text"
-              className="border border-(--accent) bg-transparent px-4 py-2 text-(--white) placeholder:text-(--white)/50 disabled:opacity-60"
-            />
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label htmlFor="rsvp-companion" className="text-sm text-(--accent)">
-              同行夥伴姓名/公司/職稱
-            </label>
-            <input
-              id="rsvp-companion"
-              name="companion"
-              type="text"
-              className="border border-(--accent) bg-transparent px-4 py-2 text-(--white) placeholder:text-(--white)/50 disabled:opacity-60"
-            />
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label htmlFor="rsvp-meal" className="text-sm text-(--accent)">
-              葷食或素食
-            </label>
-            <select
-              id="rsvp-meal"
-              name="meal"
-              defaultValue=""
-              className="border border-(--accent) bg-transparent px-4 py-2 text-(--white) disabled:opacity-60"
-            >
-              <option value="" disabled>
-                Select an option
-              </option>
-              {MEAL_OPTIONS.map((option) => (
-                <option key={option} value={option} className="text-(--black)">
-                  {option}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label htmlFor="rsvp-invited-by" className="text-sm text-(--accent)">
-              邀請人
-            </label>
-            <select
-              id="rsvp-invited-by"
-              name="invited-by"
-              defaultValue=""
-              className="border border-(--accent) bg-transparent px-4 py-2 text-(--white) disabled:opacity-60"
-            >
-              <option value="" disabled>
-                Select an option
-              </option>
-              {INVITED_BY_OPTIONS.map((option) => (
-                <option key={option} value={option} className="text-(--black)">
-                  {option}
-                </option>
-              ))}
-            </select>
-          </div>
-
-        </ContactForm>
+          <EventClosedNotice
+            id="mobius-2-closed"
+            align="center"
+            className="bg-(--black)/85 px-6 py-8"
+          />
         </div>
       </section>
 
@@ -277,12 +156,23 @@ export default function Mobius2Page() {
           alt="麒麟"
           width={90}
           height={90}
-          className="h-16 w-16 object-contain invert"
+          className="h-16 w-16 object-contain"
         />
       </section>
 
       <section className="mx-auto flex w-full max-w-2xl flex-col gap-2 px-6 py-16 text-center text-(--white)/80">
-        <p>如需進一步服務與協助，歡迎點此與我們聯繫。</p>
+        <p>
+          如需進一步服務與協助，
+          <a
+            href={LINE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+          >
+            歡迎點此與我們聯繫<span className="sr-only">（另開新視窗）</span>
+          </a>
+          。
+        </p>
       </section>
     </main>
   );

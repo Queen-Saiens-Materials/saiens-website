@@ -1,4 +1,5 @@
 import content from "@/content/pages/home-usa.json";
+import { shouldMarkAsTraditionalChinese } from "@/lib/seo/text-language";
 
 export default function UsaHero() {
   return (
@@ -7,7 +8,7 @@ export default function UsaHero() {
         <h1 className="font-(family-name:--font-jost) text-4xl font-semibold uppercase tracking-tight sm:text-5xl md:text-6xl">
           {content.hero.heading}
         </h1>
-        <p className="whitespace-pre-line text-sm leading-relaxed text-(--accent) sm:text-base">
+        <p className="whitespace-pre-line text-sm leading-relaxed text-(--accent) sm:text-base" lang={shouldMarkAsTraditionalChinese(content.hero.body) ? "zh-Hant" : undefined}>
           {content.hero.body}
         </p>
       </div>

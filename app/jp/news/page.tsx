@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { pairedPageAlternates } from "@/lib/seo/page-pairs";
 import { getPosts } from "@/lib/posts";
 import BlogCard from "@/components/BlogCard";
 
 const REGION = "jp";
 
 export const metadata: Metadata = {
+  alternates: pairedPageAlternates("/jp/news"),
   title: "最新情報 | Saiens",
   description: "Saiens の最新情報、イベント、製品レポート。",
 };

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pairedPageAlternates } from "@/lib/seo/page-pairs";
 import { getPosts } from "@/lib/posts";
 import HeroBanner from "@/components/HeroBanner";
 import Hero from "@/components/jp-home/Hero";
@@ -13,6 +14,7 @@ import News from "@/components/jp-home/News";
 import content from "@/content/pages/home-jp.json";
 
 export const metadata: Metadata = {
+  alternates: pairedPageAlternates("/jp"),
   title: "Saiens | すべての家と家族に祝福を",
   description:
     "Saiens（山恩グループ）は、トップクラスのマテリアルサイエンス統合企業を目指しています。科学と美学を融合させた卓越したマテリアルをご紹介します。",

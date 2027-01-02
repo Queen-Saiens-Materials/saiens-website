@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pairedPageAlternates } from "@/lib/seo/page-pairs";
 import HeroBanner from "@/components/HeroBanner";
 import UsaHero from "@/components/usa-home/UsaHero";
 import UsaCollection from "@/components/usa-home/UsaCollection";
@@ -10,6 +11,7 @@ import UsaCertificationDetails from "@/components/usa-home/UsaCertificationDetai
 import content from "@/content/pages/home-usa.json";
 
 export const metadata: Metadata = {
+  alternates: pairedPageAlternates("/usa"),
   title: "saiens US | Explore Premium Materials Now — Saiens",
   description:
     "Saiens US offers innovative, high-quality building materials, including quartz and ceramic surfaces, with comprehensive R&D, manufacturing, and certification for durability and safety.",
@@ -17,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function UsaHome() {
   return (
-    <main className="flex flex-1 flex-col">
+    <main lang="en" className="flex flex-1 flex-col">
       <HeroBanner
         videoSrc={content.heroBanner.videoSrc}
         posterSrc={content.heroBanner.posterSrc}

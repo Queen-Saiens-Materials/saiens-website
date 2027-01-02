@@ -4,6 +4,7 @@ import Image from "next/image";
 export const metadata: Metadata = {
   title: "追蹤完成 | Saiens",
   description: "遠雄建設・山恩・集力門品牌聯展",
+  robots: { index: false, follow: true },
 };
 
 // Layout matches the live page (www.saiens.group/follow-complete):
