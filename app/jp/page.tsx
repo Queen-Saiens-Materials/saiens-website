@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pairedPageAlternates } from "@/lib/seo/page-pairs";
 import { getPosts } from "@/lib/posts";
 import HeroBanner from "@/components/HeroBanner";
+import { existingMobileVideoSrc } from "@/lib/hero-video/server";
 import Hero from "@/components/jp-home/Hero";
 import Products from "@/components/jp-home/Products";
 import Process from "@/components/jp-home/Process";
@@ -11,6 +12,7 @@ import QualityGuarantee from "@/components/jp-home/QualityGuarantee";
 import Certifications from "@/components/jp-home/Certifications";
 import Cleaning from "@/components/jp-home/Cleaning";
 import News from "@/components/jp-home/News";
+import BookingVisitJp from "@/components/jp-home/BookingVisit";
 import content from "@/content/pages/home-jp.json";
 
 export const metadata: Metadata = {
@@ -27,6 +29,7 @@ export default async function JpHomePage(): Promise<React.JSX.Element> {
     <main className="flex flex-1 flex-col">
       <HeroBanner
         videoSrc={content.heroBanner.videoSrc}
+        mobileVideoSrc={existingMobileVideoSrc(content.heroBanner.videoSrc)}
         posterSrc={content.heroBanner.posterSrc}
       />
       <Hero />
@@ -38,6 +41,7 @@ export default async function JpHomePage(): Promise<React.JSX.Element> {
       <Certifications />
       <Cleaning />
       <News posts={posts} />
+      <BookingVisitJp />
     </main>
   );
 }

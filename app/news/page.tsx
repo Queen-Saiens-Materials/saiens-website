@@ -33,7 +33,7 @@ export default function NewsPage() {
           ))}
         </div>
       ) : (
-        <p className="text-(--dark-accent)">目前尚無文章。</p>
+        <p className="text-(--dark-accent-strong)">目前尚無文章。</p>
       )}
     </main>
   );

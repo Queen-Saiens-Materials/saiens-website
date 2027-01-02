@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pairedPageAlternates } from "@/lib/seo/page-pairs";
 import HeroBanner from "@/components/HeroBanner";
+import { existingMobileVideoSrc } from "@/lib/hero-video/server";
 import UsaHero from "@/components/usa-home/UsaHero";
 import UsaCollection from "@/components/usa-home/UsaCollection";
 import UsaOneStopService from "@/components/usa-home/UsaOneStopService";
@@ -22,6 +23,7 @@ export default function UsaHome() {
     <main lang="en" className="flex flex-1 flex-col">
       <HeroBanner
         videoSrc={content.heroBanner.videoSrc}
+        mobileVideoSrc={existingMobileVideoSrc(content.heroBanner.videoSrc)}
         posterSrc={content.heroBanner.posterSrc}
       />
       <UsaHero />

@@ -11,11 +11,11 @@ export default function News() {
       <div className="mx-auto max-w-6xl">
         <h2 className="font-(family-name:--font-jost) text-center text-3xl font-semibold tracking-tight sm:text-4xl">
           {headingLine1}
-          <span className="mt-2 block text-lg font-normal text-(--dark-accent)">
+          <span className="mt-2 block text-lg font-normal text-(--dark-accent-strong)">
             {headingLine2}
           </span>
         </h2>
-        <p className="mt-4 text-center text-sm text-(--dark-accent)">
+        <p className="mt-4 text-center text-sm text-(--dark-accent-strong)">
           {subhead}
         </p>
 

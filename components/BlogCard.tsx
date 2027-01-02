@@ -41,14 +41,14 @@ export default function BlogCard({ post, eager = false }: { post: BlogPost; eage
         ) : null}
       </div>
       <div className="flex flex-col gap-2">
-        <time className="text-xs uppercase tracking-wide text-(--dark-accent)">
+        <time className="text-xs uppercase tracking-wide text-(--dark-accent-strong)">
           {formatDate(date)}
         </time>
         <h3 className="font-(family-name:--font-jost) text-lg leading-snug tracking-tight">
           {title}
         </h3>
         {excerpt ? (
-          <p className="line-clamp-3 text-sm leading-relaxed text-(--dark-accent)">
+          <p className="line-clamp-3 text-sm leading-relaxed text-(--dark-accent-strong)">
             {stripHtml(excerpt)}
           </p>
         ) : null}

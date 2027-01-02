@@ -47,14 +47,14 @@ function JpBlogCard({ post }: JpBlogCardProps): React.JSX.Element {
         ) : null}
       </div>
       <div className="flex flex-col gap-2">
-        <time className="text-xs uppercase tracking-wide text-(--dark-accent)">
+        <time className="text-xs uppercase tracking-wide text-(--dark-accent-strong)">
           {formatDateJa(date)}
         </time>
         <h3 className="font-(family-name:--font-jost) text-lg leading-snug tracking-tight">
           {title}
         </h3>
         {excerpt ? (
-          <p className="line-clamp-3 text-sm leading-relaxed text-(--dark-accent)">
+          <p className="line-clamp-3 text-sm leading-relaxed text-(--dark-accent-strong)">
             {stripHtml(excerpt)}
           </p>
         ) : null}
@@ -72,11 +72,11 @@ export default function News({ posts }: NewsProps): React.JSX.Element {
         <div className="flex flex-col items-center gap-4 text-center">
           <h2 className="font-(family-name:--font-jost) text-center text-3xl font-semibold tracking-tight sm:text-4xl">
             {headingLine1}
-            <span className="mt-2 block text-lg font-normal text-(--dark-accent)">
+            <span className="mt-2 block text-lg font-normal text-(--dark-accent-strong)">
               {headingLine2}
             </span>
           </h2>
-          <p className="text-center text-sm text-(--dark-accent)">
+          <p className="text-center text-sm text-(--dark-accent-strong)">
             {subhead}
           </p>
         </div>
@@ -88,7 +88,7 @@ export default function News({ posts }: NewsProps): React.JSX.Element {
             ))}
           </div>
         ) : (
-          <p className="mt-16 text-center text-sm text-(--dark-accent)">
+          <p className="mt-16 text-center text-sm text-(--dark-accent-strong)">
             {emptyStateText}
           </p>
         )}

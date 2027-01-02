@@ -16,13 +16,13 @@ export default function BrandCards() {
         <div className="flex flex-col gap-8">
           <h2 className="font-(family-name:--font-jost) text-3xl font-semibold tracking-tight sm:text-4xl">
             {headingZh}
-            <span className="mt-2 block text-lg font-normal text-(--dark-accent)">
+            <span className="mt-2 block text-lg font-normal text-(--dark-accent-strong)">
               {headingEn}
             </span>
           </h2>
           <Link
             href={ctaHref}
-            className="inline-block w-fit bg-(--black) px-6 py-3 text-sm uppercase tracking-wide text-(--white) transition-colors hover:bg-(--dark-accent)"
+            className="inline-block w-fit bg-(--black) px-6 py-3 text-sm uppercase tracking-wide text-(--white) transition-colors hover:bg-(--dark-accent-strong)"
           >
             {ctaLabel}
           </Link>
@@ -60,19 +60,19 @@ export default function BrandCards() {
                 >
                   <div className="min-h-0 overflow-hidden">
                     <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 pb-6 text-sm text-(--black)/80">
-                      <dt className="text-(--dark-accent)">規格｜</dt>
+                      <dt className="text-(--dark-accent-strong)">規格｜</dt>
                       <dd>{brand.spec}</dd>
-                      <dt className="text-(--dark-accent)">厚度｜</dt>
+                      <dt className="text-(--dark-accent-strong)">厚度｜</dt>
                       <dd>{brand.thickness}</dd>
                       {brand.scope ? (
                         <>
-                          <dt className="text-(--dark-accent)">適用範圍｜</dt>
+                          <dt className="text-(--dark-accent-strong)">適用範圍｜</dt>
                           <dd>{brand.scope}</dd>
                         </>
                       ) : null}
-                      <dt className="text-(--dark-accent)">特色｜</dt>
+                      <dt className="text-(--dark-accent-strong)">特色｜</dt>
                       <dd>{brand.features}</dd>
-                      <dt className="text-(--dark-accent)">官網｜</dt>
+                      <dt className="text-(--dark-accent-strong)">官網｜</dt>
                       <dd>
                         <a
                           href={brand.href}

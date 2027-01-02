@@ -10,6 +10,8 @@ import { pairedArticlePaths } from "@/lib/seo/article-pairs";
 import { blogPostingJsonLd, organizationJsonLd, SITE_LOGO } from "@/lib/seo/jsonld";
 import { SOCIAL_LINKS } from "@/config/site";
 import JsonLd from "@/components/JsonLd";
+import TrackedLink from "@/components/TrackedLink";
+import { BOOKING_BUTTON_CLASS, BOOKING_TEXT_LINK_CLASS } from "@/components/bookingStyles";
 
 const REGION = "jp";
 
@@ -80,7 +82,7 @@ export default async function JpNewsArticlePage({ params }: PageProps) {
       />
       <Link
         href="/jp/news"
-        className="text-sm text-(--dark-accent) transition-colors hover:text-(--foreground)"
+        className="text-sm text-(--dark-accent-strong) transition-colors hover:text-(--foreground)"
       >
         ← 記事一覧に戻る
       </Link>
@@ -88,7 +90,7 @@ export default async function JpNewsArticlePage({ params }: PageProps) {
       <header className="flex flex-col gap-3 border-b border-(--accent) pb-8">
         <time
           dateTime={post.date}
-          className="text-xs uppercase tracking-wide text-(--dark-accent)"
+          className="text-xs uppercase tracking-wide text-(--dark-accent-strong)"
         >
           {formatDate(post.date)}
         </time>
@@ -98,6 +100,29 @@ export default async function JpNewsArticlePage({ params }: PageProps) {
       </header>
 
       <ArticleBody markdown={post.body ?? ""} />
+
+      <section aria-labelledby="article-visit-jp-heading" className="border-t border-(--accent) pt-8">
+        <h2 id="article-visit-jp-heading" className="font-(family-name:--font-jost) text-xl font-medium tracking-tight">
+          ショールームで実物をご覧ください
+        </h2>
+        <p className="mt-4 text-sm leading-relaxed text-(--black)">
+          台北・台中・高雄の3つのショールームはすべて予約制です。
+        </p>
+        <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+          <TrackedLink
+            internal
+            href="/visit-us-jp"
+            event="booking_cta_click"
+            props={{ placement: "article_end_jp", target: "visit_us_jp" }}
+            className={`${BOOKING_BUTTON_CLASS} w-full sm:w-fit`}
+          >
+            ショールームのご案内を見る
+          </TrackedLink>
+          <Link href="/jp/news" className={`${BOOKING_TEXT_LINK_CLASS} w-full sm:w-fit`}>
+            ニュース一覧へ戻る
+          </Link>
+        </div>
+      </section>
     </main>
   );
 }

@@ -44,7 +44,7 @@ function LegalSectionBlock({ section }: { section: LegalSection }) {
         <p
           className={`leading-relaxed text-(--foreground) ${
             section.center ? "text-center" : ""
-          } ${section.small ? "text-sm text-(--dark-accent)" : ""}`}
+          } ${section.small ? "text-sm text-(--dark-accent-strong)" : ""}`}
         >
           {section.text}
         </p>
@@ -104,7 +104,7 @@ function LegalSectionBlock({ section }: { section: LegalSection }) {
       );
     case "contact":
       return (
-        <div className="flex flex-col gap-1 text-center text-sm text-(--dark-accent)">
+        <div className="flex flex-col gap-1 text-center text-sm text-(--dark-accent-strong)">
           {section.lines.map((line, i) => (
             <p key={i}>{line}</p>
           ))}

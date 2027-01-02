@@ -11,6 +11,7 @@
 | accent | 40, 9.84%, 76.08% | #C8C3BC | 主強調色（暖灰米色） |
 | lightAccent | 0, 0%, 96.08% | #F5F5F5 | 淺色區塊背景 |
 | darkAccent | 167.14, 6.31%, 56.47% | #879793 | 次強調（灰綠） |
+| darkAccentStrong | 160, 7%, 42% | #64736E | 白／淺灰底的次要文字 |
 
 ## 字型
 
@@ -18,7 +19,7 @@
 |---|---|---|---|
 | Heading / Site title | futura-pt | Adobe Fonts（隨 Squarespace 授權，搬離即失效） | **待定**：候選 (a) Jost（Google Fonts，Futura 系幾何開源替代）(b) 使用者若有 Adobe CC 可掛 Adobe Fonts embed |
 | Body | "Helvetica Neue", Arial, sans-serif | 系統字型，免授權 | 照用 |
-| 自訂區塊 | Poppins | Google Fonts 免費 | 照用（next/font） |
+| 自訂區塊 | Poppins | Google Fonts 免費 | 舊站區塊使用；新站未使用，已不再載入 |
 | 中文 | 未指定（fallback 系統字） | — | Noto Sans TC / 系統字 stack |
 | 日文 | 未指定 | — | Noto Sans JP / 系統字 stack |
 
@@ -43,8 +44,8 @@ Header：固定深色（`--black` 底、`--white` 字），跨全站（含深色
 Footer：白底黑字（`--white` 底、`--black` 字／logo），跨全站固定不變。
 
 實作規則：
-- 白色與淺灰區塊一律用 `--black` (#242120) 作主文字色，次要/說明文字用 `--dark-accent` (#879793)。
-- 黑色區塊一律用 `--white` 作主文字色，次要/說明文字用 `--accent` (#C8C3BC)。
+- 白色與淺灰區塊一律用 `--black` (#242120) 作主文字色，次要/說明文字用 `--dark-accent-strong` (#64736E；對白底 4.98:1、對淺灰底 4.57:1)。
+- 黑色區塊一律用 `--white` 作主文字色；使用灰綠色次要文字時用 `--dark-accent` (#879793；對黑底 5.24:1)。其他次要/說明文字可用 `--accent` (#C8C3BC)。
 - 按鈕統一為實心對比色塊（白底區塊用黑底白字按鈕；黑底區塊用白底黑字或維持 outline）。
 
 ## 其他
