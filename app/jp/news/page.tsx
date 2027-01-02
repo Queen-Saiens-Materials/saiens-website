@@ -29,7 +29,7 @@ export default function JpNewsPage() {
           ))}
         </div>
       ) : (
-        <p className="text-(--dark-accent)">現在、記事はありません。</p>
+        <p className="text-(--dark-accent-strong)">現在、記事はありません。</p>
       )}
     </main>
   );

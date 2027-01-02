@@ -12,7 +12,7 @@ export default function UsaCertifications() {
               <h4 className="font-(family-name:--font-jost) text-lg font-semibold">
                 {cert.title}
               </h4>
-              <p className="text-sm leading-relaxed text-(--dark-accent)">
+              <p className="text-sm leading-relaxed text-(--dark-accent-strong)">
                 {cert.description}
               </p>
             </div>

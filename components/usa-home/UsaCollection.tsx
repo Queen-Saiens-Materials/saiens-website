@@ -8,7 +8,7 @@ export default function UsaCollection() {
   return (
     <section className="bg-(--white) px-6 py-24 text-(--foreground) sm:px-10">
       <div className="mx-auto max-w-6xl">
-        <p className="text-center text-xs uppercase tracking-[0.2em] text-(--dark-accent)">
+        <p className="text-center text-xs uppercase tracking-[0.2em] text-(--dark-accent-strong)">
           {eyebrow}
         </p>
         <Carousel label="collection" className="mt-12">
@@ -30,7 +30,7 @@ export default function UsaCollection() {
                 <h2 className="font-(family-name:--font-jost) text-xl tracking-tight">
                   {item.title}
                 </h2>
-                <span className="text-xs uppercase tracking-wide text-(--dark-accent)">
+                <span className="text-xs uppercase tracking-wide text-(--dark-accent-strong)">
                   {ctaLabel}
                 </span>
               </div>

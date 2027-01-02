@@ -73,7 +73,7 @@ export default function FluidLivingLandingPage() {
             />
           </div>
           <div className="flex flex-col gap-6 text-left md:w-1/2">
-            <p className="text-sm uppercase tracking-[0.3em] text-(--dark-accent)">
+            <p className="text-sm uppercase tracking-[0.3em] text-(--dark-accent-strong)">
               The Vision
             </p>
             <h2 className="font-(family-name:--font-jost) text-3xl tracking-tight md:text-4xl">
@@ -174,7 +174,7 @@ export default function FluidLivingLandingPage() {
 
       <section className="w-full bg-(--white) text-(--black)">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-24 px-6 py-20">
-          <p className="text-center text-sm uppercase tracking-[0.3em] text-(--dark-accent)">
+          <p className="text-center text-sm uppercase tracking-[0.3em] text-(--dark-accent-strong)">
             Exhibition Highlights
           </p>
 

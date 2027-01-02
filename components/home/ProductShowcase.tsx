@@ -36,7 +36,7 @@ export default function ProductShowcase() {
               </div>
               <h3 className="font-(family-name:--font-jost) text-lg tracking-tight">
                 {product.code}
-                <span className="ml-2 text-(--dark-accent)">
+                <span className="ml-2 text-(--dark-accent-strong)">
                   {product.name}
                 </span>
               </h3>

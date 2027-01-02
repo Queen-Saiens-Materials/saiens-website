@@ -13,7 +13,7 @@ export default function UsaWarranty() {
           <strong className="font-semibold">{headingStrong}</strong>
           {headingSuffix}
         </h2>
-        <p className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-(--dark-accent) sm:text-base">
+        <p className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-(--dark-accent-strong) sm:text-base">
           {body}
         </p>
         <Link

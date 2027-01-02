@@ -10,7 +10,7 @@ export default function QualityGuarantee(): React.JSX.Element {
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-8 text-center">
         <h2 className="font-(family-name:--font-jost) max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">
           {headingJa}
-          <span className="mt-2 block text-lg font-normal text-(--dark-accent)">
+          <span className="mt-2 block text-lg font-normal text-(--dark-accent-strong)">
             {headingEn}
           </span>
         </h2>
@@ -20,7 +20,7 @@ export default function QualityGuarantee(): React.JSX.Element {
 
         <a
           href={ctaHref}
-          className="inline-block bg-(--black) px-6 py-3 text-sm uppercase tracking-wide text-(--white) transition-colors hover:bg-(--dark-accent)"
+          className="inline-block bg-(--black) px-6 py-3 text-sm uppercase tracking-wide text-(--white) transition-colors hover:bg-(--dark-accent-strong)"
         >
           {ctaLabel}
         </a>

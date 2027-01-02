@@ -16,7 +16,7 @@ export default function UsaBrand() {
           </h2>
           <Link
             href={ctaHref}
-            className="text-xs uppercase tracking-[0.2em] text-(--dark-accent) transition-colors hover:text-(--foreground)"
+            className="text-xs uppercase tracking-[0.2em] text-(--dark-accent-strong) transition-colors hover:text-(--foreground)"
           >
             {ctaLabel}
           </Link>
