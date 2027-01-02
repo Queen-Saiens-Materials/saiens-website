@@ -3,6 +3,7 @@
 import { FormEvent, ReactNode, useState } from "react";
 import { submitContactForm } from "@/lib/contact/submit";
 import { SUPPORT_EMAIL } from "@/lib/contact/supportEmail";
+import { CONTACT_HONEYPOT_FIELD } from "@/lib/contact/honeypot";
 
 type ContactFormProps = {
   formId: string;
@@ -23,7 +24,7 @@ export default function ContactForm({
   buttonLabel = "Submit",
   fallbackEmail,
 }: ContactFormProps) {
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">(
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error" | "rate_limited">(
     "idle",
   );
 
@@ -38,6 +39,9 @@ export default function ContactForm({
   return (
     <form className={className} onSubmit={handleSubmit} aria-busy={status === "submitting"}>
       {children}
+      <div aria-hidden="true" className="absolute h-px w-px overflow-hidden opacity-0">
+        <input name={CONTACT_HONEYPOT_FIELD} type="text" tabIndex={-1} autoComplete="off" />
+      </div>
       <button
         type="submit"
         disabled={status === "submitting"}
@@ -53,6 +57,15 @@ export default function ContactForm({
       {status === "error" ? (
         <p role="alert" className="text-center text-sm text-red-300">
           送出時發生問題，請稍後再試，或來信{" "}
+          <a href={`mailto:${SUPPORT_EMAIL}`} className="underline">
+            {SUPPORT_EMAIL}
+          </a>
+          。
+        </p>
+      ) : null}
+      {status === "rate_limited" ? (
+        <p role="alert" className="text-center text-sm text-red-300">
+          送出次數過多，請稍後再試，或來信{" "}
           <a href={`mailto:${SUPPORT_EMAIL}`} className="underline">
             {SUPPORT_EMAIL}
           </a>
