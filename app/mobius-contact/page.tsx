@@ -75,6 +75,9 @@ export default function MobiusContactPage() {
               id="full-name"
               name="full-name"
               type="text"
+              required
+              maxLength={100}
+              autoComplete="name"
               className="border border-(--accent) bg-transparent px-4 py-2 text-(--white) placeholder:text-(--white)/50 disabled:opacity-60"
             />
           </div>
@@ -90,6 +93,10 @@ export default function MobiusContactPage() {
               id="phone"
               name="phone"
               type="tel"
+              required
+              maxLength={30}
+              autoComplete="tel"
+              inputMode="tel"
               className="border border-(--accent) bg-transparent px-4 py-2 text-(--white) placeholder:text-(--white)/50 disabled:opacity-60"
             />
           </div>
@@ -105,6 +112,9 @@ export default function MobiusContactPage() {
               id="line-id"
               name="line-id"
               type="text"
+              required
+              maxLength={100}
+              autoComplete="off"
               className="border border-(--accent) bg-transparent px-4 py-2 text-(--white) placeholder:text-(--white)/50 disabled:opacity-60"
             />
           </div>
@@ -141,6 +151,7 @@ export default function MobiusContactPage() {
               id="identity"
               name="identity"
               defaultValue=""
+              required
               className="border border-(--accent) bg-transparent px-4 py-2 text-(--white) disabled:opacity-60"
             >
               <option value="" disabled>
@@ -165,6 +176,9 @@ export default function MobiusContactPage() {
               id="company-name"
               name="company-name"
               type="text"
+              required
+              maxLength={200}
+              autoComplete="organization"
               placeholder="若無則填「無」"
               className="border border-(--accent) bg-transparent px-4 py-2 text-(--white) placeholder:text-(--white)/50 disabled:opacity-60"
             />
@@ -181,6 +195,9 @@ export default function MobiusContactPage() {
               id="company-tax-id"
               name="company-tax-id"
               type="text"
+              required
+              maxLength={20}
+              autoComplete="off"
               placeholder="若無則填「無」"
               className="border border-(--accent) bg-transparent px-4 py-2 text-(--white) placeholder:text-(--white)/50 disabled:opacity-60"
             />
@@ -197,6 +214,7 @@ export default function MobiusContactPage() {
               id="company-size"
               name="company-size"
               defaultValue=""
+              required
               className="border border-(--accent) bg-transparent px-4 py-2 text-(--white) disabled:opacity-60"
             >
               <option value="" disabled>
