@@ -1,5 +1,8 @@
 import { INTERNAL_NOTIFICATION_TO } from "../../../lib/email/config";
 import { sendEmail } from "../../../lib/email/resend";
+import { isContactFormId } from "../../../lib/contact/forms";
+import { CONTACT_HONEYPOT_FIELD } from "../../../lib/contact/honeypot";
+import { rateLimitResponse } from "../../../lib/rate-limit";
 
 const MAX_BODY_BYTES = 10 * 1024;
 const MAX_FIELD_LENGTH = 1000;
@@ -58,6 +61,8 @@ function buildHtml(payload: ContactPayload) {
 }
 
 export async function POST(request: Request) {
+  const limited = rateLimitResponse(request.headers);
+  if (limited) return limited;
   const bodyText = await request.text();
 
   if (new TextEncoder().encode(bodyText).byteLength > MAX_BODY_BYTES) {
@@ -82,6 +87,15 @@ export async function POST(request: Request) {
 
   if (!form || !name || !email) {
     return Response.json({ error: "missing_required_fields" }, { status: 400 });
+  }
+
+  if (!isContactFormId(form)) {
+    return Response.json({ error: "invalid_form" }, { status: 400 });
+  }
+
+  if (normalizeValue(payload[CONTACT_HONEYPOT_FIELD])) {
+    console.info("contact_honeypot_triggered");
+    return Response.json({ status: "ok" });
   }
 
   if (!EMAIL_PATTERN.test(email)) {
