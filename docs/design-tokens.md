@@ -19,7 +19,7 @@
 |---|---|---|---|
 | Heading / Site title | futura-pt | Adobe Fonts（隨 Squarespace 授權，搬離即失效） | **待定**：候選 (a) Jost（Google Fonts，Futura 系幾何開源替代）(b) 使用者若有 Adobe CC 可掛 Adobe Fonts embed |
 | Body | "Helvetica Neue", Arial, sans-serif | 系統字型，免授權 | 照用 |
-| 自訂區塊 | Poppins | Google Fonts 免費 | 新站元件未使用；目前 `app/layout.tsx` 仍載入，待字型清理同步移除 |
+| 自訂區塊 | Poppins | Google Fonts 免費 | 舊站區塊使用；新站未使用，已不再載入 |
 | 中文 | 未指定（fallback 系統字） | — | Noto Sans TC / 系統字 stack |
 | 日文 | 未指定 | — | Noto Sans JP / 系統字 stack |
 
