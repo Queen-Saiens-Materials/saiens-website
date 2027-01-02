@@ -32,6 +32,9 @@ const JP_SLUGS = getSlugsFromDir(
 
 const nextConfig: NextConfig = {
   outputFileTracingExcludes: {
+    "/": ["public/**/*"],
+    "/jp": ["public/**/*"],
+    "/usa": ["public/**/*"],
     "/news/\\[slug\\]": ["public/**/*"],
     "/jp/news/\\[slug\\]": ["public/**/*"],
   },
@@ -116,6 +119,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/images/1752483346815-1VIJN4Y4II58CXK3ZOKL/_", destination: "/images/1752483346815-1VIJN4Y4II58CXK3ZOKL/_.webp", permanent: true },
       // 2026-09-05 Michael 指示：台灣官網主網域改為 saiens.tw；saiens.group 保留給全球事業，
       // 現階段整站轉址到 saiens.tw 並保留路徑。www.saiens.tw 也收斂到 saiens.tw。
       // MX 在 GoDaddy 維持 Google Workspace，此處只處理 HTTP

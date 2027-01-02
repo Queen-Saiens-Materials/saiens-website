@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Jost, Poppins, Noto_Sans_TC } from "next/font/google";
+import { Jost, Noto_Sans_TC } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Analytics } from "@vercel/analytics/next";
@@ -11,18 +11,16 @@ const jost = Jost({
   variable: "--font-jost",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-});
-
-const poppins = Poppins({
-  variable: "--font-poppins",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  preload: true,
 });
 
 const notoSansTC = Noto_Sans_TC({
   variable: "--font-noto-tc",
   subsets: ["latin"],
   weight: ["400", "500", "700"],
+  display: "swap",
+  preload: true,
 });
 
 export const metadata: Metadata = {
@@ -52,7 +50,7 @@ export default function RootLayout({
   return (
     <html
       lang="zh-Hant"
-      className={`${jost.variable} ${poppins.variable} ${notoSansTC.variable} h-full antialiased`}
+      className={`${jost.variable} ${notoSansTC.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <Header />

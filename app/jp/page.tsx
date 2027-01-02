@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pairedPageAlternates } from "@/lib/seo/page-pairs";
 import { getPosts } from "@/lib/posts";
 import HeroBanner from "@/components/HeroBanner";
+import { existingMobileVideoSrc } from "@/lib/hero-video/server";
 import Hero from "@/components/jp-home/Hero";
 import Products from "@/components/jp-home/Products";
 import Process from "@/components/jp-home/Process";
@@ -27,6 +28,7 @@ export default async function JpHomePage(): Promise<React.JSX.Element> {
     <main className="flex flex-1 flex-col">
       <HeroBanner
         videoSrc={content.heroBanner.videoSrc}
+        mobileVideoSrc={existingMobileVideoSrc(content.heroBanner.videoSrc)}
         posterSrc={content.heroBanner.posterSrc}
       />
       <Hero />
