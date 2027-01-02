@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import type { NextConfig } from "next";
 import { PROJECT_PAGES } from "./lib/project-pages";
+import { securityHeaders } from "./lib/security/headers";
 
 const SHIFT_BOARD_ORIGIN =
   "https://shift-board-queen-saiens-materials.vercel.app";
@@ -31,6 +32,9 @@ const JP_SLUGS = getSlugsFromDir(
 );
 
 const nextConfig: NextConfig = {
+  async headers() {
+    return securityHeaders;
+  },
   outputFileTracingExcludes: {
     "/news/\\[slug\\]": ["public/**/*"],
     "/jp/news/\\[slug\\]": ["public/**/*"],

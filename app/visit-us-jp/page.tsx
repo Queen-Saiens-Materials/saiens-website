@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pairedPageAlternates } from "@/lib/seo/page-pairs";
 import Image from "next/image";
 import { LINE_URL, SHOWROOMS_JA as SHOWROOMS } from "@/config/site";
 import { socialMetadata } from "@/lib/seo/social";
@@ -7,6 +8,7 @@ const title = "ショールーム案内｜台北・台中・高雄（予約制�
 const description = "Saiens 山恩のショールームは台北市南港区、台中市南屯区、高雄市左営区にあり、いずれも予約制です。各ショールームの所在地、営業時間、地図をご確認のうえ、ご来場の予定をお立てください。";
 
 export const metadata: Metadata = {
+  alternates: pairedPageAlternates("/visit-us-jp"),
   title,
   description,
   ...socialMetadata({ title, description, locale: "ja_JP" }),
@@ -23,7 +25,7 @@ const DISPLAY_ORDER = [1, 0, 2];
 
 export default function VisitUsJpPage() {
   return (
-    <main className="flex flex-1 flex-col pb-8">
+    <main lang="ja" className="flex flex-1 flex-col pb-8">
       <p className="px-6 pt-12 text-center">
         <a
           href={LINE_URL}

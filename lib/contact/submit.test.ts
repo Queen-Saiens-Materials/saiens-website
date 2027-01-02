@@ -75,6 +75,16 @@ describe("submitContactForm", () => {
     expect(reset).not.toHaveBeenCalled();
   });
 
+  it("reports rate limiting separately", async () => {
+    const result = await submitContactForm({
+      form: { reset: vi.fn() },
+      formData: formData([["name", "林小姐"]]),
+      formId: "mobius",
+      send: async () => new Response(null, { status: 429 }),
+    });
+    expect(result).toBe("rate_limited");
+  });
+
   it("keeps the form and reports an error when the network fails", async () => {
     const reset = vi.fn();
     const result = await submitContactForm({
