@@ -34,11 +34,18 @@ describe("article image paths", () => {
 describe("article image optimization eligibility", () => {
   it.each(["jpg", "png", "webp", "avif"])(
     "accepts detected raster format %s",
-    (type) => expect(isOptimizableArticleImage(type)).toBe(true),
+    (type) => expect(isOptimizableArticleImage(type, `/image.${type}`)).toBe(true),
   );
 
   it.each(["svg", "gif", "bmp", undefined])(
     "rejects unsupported format %s",
-    (type) => expect(isOptimizableArticleImage(type)).toBe(false),
+    (type) => expect(isOptimizableArticleImage(type, "/image.png")).toBe(false),
   );
+  it("accepts JPEG and uppercase extensions and supported raster bytes despite a mismatched extension", () => {
+    expect(isOptimizableArticleImage("jpg", "/image.JPEG")).toBe(true);
+    expect(isOptimizableArticleImage("webp", "/image.png")).toBe(true);
+  });
+  it("rejects extensionless paths", () => {
+    expect(isOptimizableArticleImage("webp", "/image")).toBe(false);
+  });
 });
