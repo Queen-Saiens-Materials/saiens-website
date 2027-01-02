@@ -15,17 +15,7 @@ const STATIC_ROUTES = [
   "/warranty",
   "/warranty/care",
   "/japan-maintenance-manual",
-  "/saiens-salon",
-  "/group-events",
-  "/taipeibex",
-  "/mobius",
-  "/mobius-2",
   "/mobius-contact",
-  "/mobius-contact02",
-  "/fluid-living-landing-page",
-  "/fluid-living-registration",
-  "/follow-us",
-  "/follow-complete",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

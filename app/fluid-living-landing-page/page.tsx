@@ -7,6 +7,7 @@ const TITLE =
 export const metadata: Metadata = {
   title: `${TITLE} — Saiens`,
   description: TITLE,
+  robots: { index: false, follow: true },
 };
 
 export default function FluidLivingLandingPage() {
