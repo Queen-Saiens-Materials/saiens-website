@@ -521,7 +521,7 @@ function Certificate({ token, address, warrantyYears }: { token: string; address
               <p className="no">02</p>
               <p className="t">讀一遍保養指南</p>
               <p className="s">五分鐘了解石英石的日常清潔、什麼該避開。保養得當，保固才持續有效。</p>
-              <a className="btn btn-ghost" href="/maintenance-manual">
+              <a className="btn btn-ghost" href="/warranty/care">
                 保養指南
               </a>
             </div>

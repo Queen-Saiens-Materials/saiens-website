@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
+import { pairedPageAlternates } from "@/lib/seo/page-pairs";
 import Image from "next/image";
-import { LINE_URL, SHOWROOMS } from "@/config/site";
+import { SOCIAL_LINKS, LINE_URL, SHOWROOMS } from "@/config/site";
 import TrackedLink from "@/components/TrackedLink";
 import { BOOKING_BUTTON_CLASS, BOOKING_TEXT_LINK_CLASS } from "@/components/bookingStyles";
-import { socialMetadata } from "@/lib/seo/social";
+import JsonLd from "@/components/JsonLd";
+import { organizationJsonLd, showroomsJsonLd, SITE_LOGO } from "@/lib/seo/jsonld";
+import { SITE_NAME, socialMetadata } from "@/lib/seo/social";
 
 const title = "展間資訊｜台北、台中、高雄（預約制）｜Saiens 山恩";
 const description = "Saiens 山恩在台北市南港區、台中市南屯區與高雄市左營區設有展間，三處皆採預約制。可在本頁查看各展間的地址、開放時間與地圖連結，安排參觀。";
 
 export const metadata: Metadata = {
+  alternates: pairedPageAlternates("/visit-us"),
   title,
   description,
   ...socialMetadata({ title, description }),
@@ -26,6 +30,12 @@ const DISPLAY_ORDER = [1, 0, 2];
 export default function VisitUsPage() {
   return (
     <main className="flex flex-1 flex-col pb-8">
+      <JsonLd
+        data={showroomsJsonLd(
+          SHOWROOMS,
+          organizationJsonLd({ name: SITE_NAME, logo: SITE_LOGO, socialLinks: SOCIAL_LINKS }),
+        )}
+      />
       <section aria-labelledby="visit-us-heading" className="px-6 pt-12 text-center">
         <h1 id="visit-us-heading" className="font-(family-name:--font-jost) text-3xl font-semibold tracking-tight sm:text-4xl">
           展間資訊

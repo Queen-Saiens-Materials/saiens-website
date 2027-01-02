@@ -10,10 +10,12 @@ export const metadata: Metadata = {
 
 export default function JapanMaintenanceManualPage() {
   return (
-    <LegalPage
-      heroTagline={heroTagline}
-      heroSubtitle={heroSubtitle}
-      sections={sections}
-    />
+    <div lang="ja" className="flex flex-1 flex-col">
+      <LegalPage
+        heroTagline={heroTagline}
+        heroSubtitle={heroSubtitle}
+        sections={sections}
+      />
+    </div>
   );
 }

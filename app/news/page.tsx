@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pairedPageAlternates } from "@/lib/seo/page-pairs";
 import { getPosts } from "@/lib/posts";
 import BlogCard from "@/components/BlogCard";
 import { socialMetadata } from "@/lib/seo/social";
@@ -8,6 +9,7 @@ const title = "最新消息 | Saiens";
 const description = "Saiens 最新消息、活動與產品報導。";
 
 export const metadata: Metadata = {
+  alternates: pairedPageAlternates("/news"),
   title,
   description,
   ...socialMetadata({ title, description }),

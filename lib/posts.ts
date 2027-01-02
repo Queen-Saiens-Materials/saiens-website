@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
+import { isValidCalendarDate } from "./seo/calendar-date";
 
 export interface BlogPost {
   slug: string;
@@ -84,18 +85,6 @@ export function getPost(region: string, slug: string): BlogPost | null {
   return null;
 }
 
-const DATE_FORMAT = /^\d{4}-\d{2}-\d{2}$/;
-
-function isValidCalendarDate(dateStr: string): boolean {
-  const [year, month, day] = dateStr.split("-").map(Number);
-  const date = new Date(Date.UTC(year, month - 1, day));
-  return (
-    date.getUTCFullYear() === year &&
-    date.getUTCMonth() === month - 1 &&
-    date.getUTCDate() === day
-  );
-}
-
 function readPostFile(filePath: string): BlogPost | null {
   const fileName = path.basename(filePath);
   const slug = fileName.replace(/\.mdx$/, "");
@@ -138,7 +127,7 @@ function readPostFile(filePath: string): BlogPost | null {
   }
 
   const date = String(data.date);
-  if (!DATE_FORMAT.test(date) || !isValidCalendarDate(date)) {
+  if (!isValidCalendarDate(date)) {
     console.warn(
       `[lib/posts] Invalid date "${date}" in "${fileName}" (expected YYYY-MM-DD).`
     );
