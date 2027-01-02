@@ -54,13 +54,13 @@ export default function Footer() {
         </div>
 
         <nav aria-label="售後服務" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
-          <Link href="/warranty" className="py-3 text-(--black) transition-colors hover:text-(--dark-accent-strong)">
+          <Link href="/warranty" prefetch={false} className="py-3 text-(--black) transition-colors hover:text-(--dark-accent-strong)">
             保固登記
           </Link>
-          <Link href="/warranty/care" className="py-3 text-(--black) transition-colors hover:text-(--dark-accent-strong)">
+          <Link href="/warranty/care" prefetch={false} className="py-3 text-(--black) transition-colors hover:text-(--dark-accent-strong)">
             清潔使用指南
           </Link>
-          <Link href="/guarantees-and-warranties" className="py-3 text-(--black) transition-colors hover:text-(--dark-accent-strong)">
+          <Link href="/guarantees-and-warranties" prefetch={false} className="py-3 text-(--black) transition-colors hover:text-(--dark-accent-strong)">
             品質保證
           </Link>
         </nav>
