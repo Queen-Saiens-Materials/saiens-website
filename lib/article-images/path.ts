@@ -1,6 +1,7 @@
 import path from "node:path";
 
-const OPTIMIZABLE_FORMATS = new Set(["jpg", "png", "webp", "avif"]);
+const RASTER_EXTENSIONS = new Set(["jpg", "jpeg", "png", "webp", "avif"]);
+const RASTER_FORMATS = new Set(["jpg", "png", "webp", "avif"]);
 
 /** Map a URL pathname to a file under public without interpreting + as a space. */
 export function resolvePublicImagePath(src: string, publicDir: string): string | null {
@@ -24,7 +25,8 @@ export function resolvePublicImagePath(src: string, publicDir: string): string |
     : null;
 }
 
-/** Eligibility follows the detected bytes, not a URL suffix. */
-export function isOptimizableArticleImage(type: string | undefined): boolean {
-  return type !== undefined && OPTIMIZABLE_FORMATS.has(type);
+/** Production serves a content type from the extension; only extensionless files are rejected by its optimizer. */
+export function isOptimizableArticleImage(type: string | undefined, src: string): boolean {
+  const extension = /\.([^.\/]+)$/.exec(src)?.[1].toLowerCase();
+  return extension !== undefined && RASTER_EXTENSIONS.has(extension) && type !== undefined && RASTER_FORMATS.has(type);
 }

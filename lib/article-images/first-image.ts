@@ -12,6 +12,7 @@ export function remarkFirstArticleImage() {
     let found = false;
 
     function mark(node: ArticleNode): ArticleNode {
+      if (node.type === "footnoteDefinition") return node;
       if ((node.type === "image" || node.type === "imageReference") && !found) {
         found = true;
         return {
